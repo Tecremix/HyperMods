@@ -77,7 +77,7 @@ SIGNAL_PATHS = {
 
 def make_vector(path_data, alpha="1.0"):
     return f'''<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://android.com"
+<vector xmlns:android="http://android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
     <path android:fillColor="#FFFFFFFF" android:fillAlpha="{alpha}" android:pathData="{path_data}"/>
@@ -88,7 +88,7 @@ def build_rro(pkg_name, target_pkg, res_files):
     if os.path.exists(base): shutil.rmtree(base)
     os.makedirs(os.path.join(base, "res"), exist_ok=True)
     manifest = f'''<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com"
+<manifest xmlns:android="http://android.com/apk/res/android"
     package="{pkg_name}">
     <overlay android:targetPackage="{target_pkg}" android:isStatic="false" android:priority="999"/>
     <application android:hasCode="false"/>

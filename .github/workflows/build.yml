@@ -115,6 +115,32 @@ jobs:
           done
           cd signed_rro && zip -r ../tecremix-rro-overlays-signed.zip *.apk
 
+
+      - name: Build Native Boot DEX
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          ANDROID_JAR=$(ls -d $ANDROID_HOME/platforms/android-* | tail -n 1)/android.jar
+          mkdir -p boot_stub/com/tecremix signed_rro
+          cat << 'JAVA' > boot_stub/com/tecremix/NativeBoot.java
+          package com.tecremix;
+          import android.content.Context;
+          public class NativeBoot {
+              public static void init(Context ctx) {
+                  try {
+                      Context mod = ctx.createPackageContext("com.custom.hypermods", 3);
+                      Class<?> cls = mod.getClassLoader().loadClass("com.custom.hypermods.xposed.NativeEngine");
+                      cls.getMethod("init", Context.class).invoke(null, ctx);
+                  } catch (Throwable t) {
+                      android.util.Log.e("TecRemixBoot", "Boot failed", t);
+                  }
+              }
+          }
+          JAVA
+          javac -source 1.8 -target 1.8 -cp "$ANDROID_JAR" boot_stub/com/tecremix/NativeBoot.java
+          "$BUILD_TOOLS/d8" --min-api 26 --output signed_rro boot_stub/com/tecremix/NativeBoot.class
+          mv signed_rro/classes.dex signed_rro/tecremix_loader.dex
+          cd signed_rro && zip -r ../tecremix-rro-overlays-signed.zip tecremix_loader.dex
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

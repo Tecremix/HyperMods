@@ -19,6 +19,8 @@ object PrefsHelper {
     fun putSystemString(c: Context, k: String, v: String) { try { Settings.System.putString(c.contentResolver, k, v) } catch (_: Exception) {} }
     fun getGlobalInt(c: Context, k: String, d: Int): Int = try { Settings.Global.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }
     fun putGlobalInt(c: Context, k: String, v: Int) { try { Settings.Global.putInt(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getSystemFloat(c: Context, k: String, d: Float): Float = try { Settings.System.getFloat(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putSystemFloat(c: Context, k: String, v: Float) { try { Settings.System.putFloat(c.contentResolver, k, v) } catch (_: Exception) {} }
     fun getGlobalFloat(c: Context, k: String, d: Float): Float = try { Settings.Global.getFloat(c.contentResolver, k, d) } catch (_: Exception) { d }
     fun putGlobalFloat(c: Context, k: String, v: Float) { try { Settings.Global.putFloat(c.contentResolver, k, v) } catch (_: Exception) {} }
     fun getSecureInt(c: Context, k: String, d: Int): Int = try { Settings.Secure.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }

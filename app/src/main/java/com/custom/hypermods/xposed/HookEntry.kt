@@ -201,7 +201,7 @@ class HookEntry : IXposedHookLoadPackage {
                 addAction("com.tecremix.ISLAND_TEST")
             }
             try {
-                c.registerReceiver(object : BroadcastReceiver() {
+                if (Build.VERSION.SDK_INT >= 33) c.registerReceiver(object : BroadcastReceiver() {
                     override fun onReceive(ctx: Context?, intent: Intent?) {
                         when (intent?.action) {
                             Intent.ACTION_POWER_CONNECTED -> {

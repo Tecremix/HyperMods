@@ -1,6 +1,7 @@
-import os, zipfile, subprocess, shutil, glob
+import os, zipfile, subprocess, shutil, glob, re
 
 BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
+ANDROID_JAR = os.path.join(os.environ["ANDROID_HOME"], "platforms", "android-35", "android.jar")
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     meta_dir = src_dir + "_meta"
@@ -23,10 +24,41 @@ def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     subprocess.run([os.path.join(BUILD_TOOLS, "zipalign"), "-f", "-p", "4", raw_zip, out_apk], check=True)
     os.remove(raw_zip)
 
+subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "d", "-f", "-s", "base_apks/Settings.apk", "-o", "build_tmp/settings_dec"], check=True)
+hdr_path = "build_tmp/settings_dec/res/xml/settings_headers.xml"
+with open(hdr_path, "r", encoding="utf-8") as f:
+    xml = f.read()
+
+entry = (
+    '    <header android:icon="@android:drawable/sym_def_app_icon" '
+    'android:id="@+id/tecremix_settings" '
+    'android:title="TecRemix">\n'
+    '        <intent android:targetPackage="com.custom.hypermods" '
+    'android:targetClass="com.custom.hypermods.MainActivity" />\n'
+    '    </header>\n'
+)
+
+if "hyperai" in xml.lower():
+    xml = re.sub(r'(\s*<header[^>]*hyperai[^>]*>)', '\n' + entry + r'\1', xml, count=1, flags=re.IGNORECASE)
+else:
+    xml = xml.replace("</preference-headers>", entry + "</preference-headers>")
+
+with open("overlays/tecremix_settings/res/xml/settings_headers.xml", "w", encoding="utf-8") as f:
+    f.write(xml)
+
+subprocess.run([os.path.join(BUILD_TOOLS, "aapt2"), "compile", "--dir", "overlays/tecremix_settings/res", "-o", "build_tmp/settings_rro_res.zip"], check=True)
+subprocess.run([os.path.join(BUILD_TOOLS, "aapt2"), "link", "-o", "build_tmp/tecremix_settings.apk", "-I", ANDROID_JAR, "-I", "base_apks/Settings.apk", "--manifest", "overlays/tecremix_settings/AndroidManifest.xml", "build_tmp/settings_rro_res.zip"], check=True)
+
 os.makedirs("out_rom/system_ext/priv-app/TecRemix/lib/arm64", exist_ok=True)
 os.makedirs("out_rom/product/overlay", exist_ok=True)
 
-for name, apk_src in [("TecRemix", "app/build/outputs/apk/release/app-release-unsigned.apk"), ("NeoGlassFramework", "build_tmp/neoglass_framework.apk")]:
+targets = [
+    ("TecRemix", "app/build/outputs/apk/release/app-release-unsigned.apk"),
+    ("NeoGlassFramework", "build_tmp/neoglass_framework.apk"),
+    ("NeoGlassSettings", "build_tmp/tecremix_settings.apk"),
+]
+
+for name, apk_src in targets:
     wd = f"build_tmp/{name}_w"
     if os.path.exists(wd): shutil.rmtree(wd)
     with zipfile.ZipFile(apk_src) as z: z.extractall(wd)

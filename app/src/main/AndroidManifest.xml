@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com"
-    xmlns:tools="http://android.com"
+<manifest xmlns:android="http://https://android.com/apk/res/android"
+    xmlns:tools="http://https://android.com/tools"
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
@@ -9,7 +9,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Модификации HyperOS"
+        android:label="Tecremix"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 

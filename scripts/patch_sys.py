@@ -4,8 +4,8 @@ BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-t
 import zipfile as _zf
 with _zf.ZipFile("smali_libs/apktool.jar") as _z:
     _names = _z.namelist()
-BAK_MAIN = "org.jf.baksmali.Main" if "org/jf/baksmali/Main.class" in _names else BAK_MAIN
-SMA_MAIN = "org.jf.smali.Main" if "org/jf/smali/Main.class" in _names else SMA_MAIN
+BAK_MAIN = "org.jf.baksmali.Main" if "org/jf/baksmali/Main.class" in _names else "com.android.tools.smali.baksmali.Main"
+SMA_MAIN = "org.jf.smali.Main" if "org/jf/smali/Main.class" in _names else "com.android.tools.smali.smali.Main"
 
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):

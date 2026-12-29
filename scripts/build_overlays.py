@@ -103,7 +103,7 @@ def build_rro(pkg_name, target_pkg, res_files):
     flat_zip = os.path.join(base, "res.zip")
     subprocess.run([AAPT2, "compile", "--dir", os.path.join(base, "res"), "-o", flat_zip], check=True)
     apk_out = os.path.join(OUT_DIR, f"{pkg_name}.apk")
-    cmd = [AAPT2, "link", "-o", apk_out, "--manifest", os.path.join(base, "AndroidManifest.xml"), flat_zip]
+    cmd = [AAPT2, "link", "--min-sdk-version", "34", "--target-sdk-version", "36", "-o", apk_out, "--manifest", os.path.join(base, "AndroidManifest.xml"), flat_zip]
     if ANDROID_JAR and os.path.exists(ANDROID_JAR):
         cmd.extend(["-I", ANDROID_JAR])
     subprocess.run(cmd, check=True)

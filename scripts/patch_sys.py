@@ -1,7 +1,7 @@
 import os, re, zipfile, subprocess, shutil, glob
 
 BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
-SMALI_CP = ":".join([j for j in glob.glob("smali_libs/*.jar") if not j.endswith("apktool.jar")])
+SMALI_CP = ":".join([j for j in [j for j in glob.glob("smali_libs/*.jar") if not j.endswith("apktool.jar")] if not j.endswith("apktool.jar")])
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     meta_dir = src_dir + "_meta"

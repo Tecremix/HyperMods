@@ -32,12 +32,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fL "https://bitbucket.org" -o smali_libs/baksmali.jar
-          curl -fL "https://bitbucket.org" -o smali_libs/smali.jar
           gh release download -R iBotPeaches/Apktool -p "apktool_*.jar" -D smali_libs
           mv smali_libs/apktool_*.jar smali_libs/apktool.jar
-          unzip -tq smali_libs/baksmali.jar && unzip -tq smali_libs/smali.jar && unzip -tq smali_libs/apktool.jar
-          ls -lh smali_libs/
+          unzip -tq smali_libs/apktool.jar
 
       - name: Build TecRemix App
         run: gradle assembleRelease

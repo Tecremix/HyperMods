@@ -158,13 +158,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
-          curl -sL -o baksmali.jar https://github.com
-          curl -sL -o smali.jar https://github.com
+          curl -fSL -o baksmali.jar "https://github.comgoogle/smali/releases/download/v3.0.8/baksmali-3.0.8-fat.jar"
+          curl -fSL -o smali.jar "https://github.comgoogle/smali/releases/download/v3.0.8/smali-3.0.8-fat.jar"
           mkdir -p sys_patch/out
           gh release download untagged-0aba1514ec4801a2d5cd -D sys_patch
           python3 - << 'PY'
           import os, zipfile, subprocess, shutil, glob
+
+          build_tools = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
 
           def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
               work = apk_in + "_w"
@@ -206,7 +207,7 @@ jobs:
                           rel = os.path.relpath(full, work)
                           comp = zipfile.ZIP_STORED if rel.endswith((".arsc", ".so")) else zipfile.ZIP_DEFLATED
                           zout.write(full, rel, compress_type=comp)
-              subprocess.run([os.path.join(os.environ["BUILD_TOOLS"], "zipalign"), "-f", "-p", "4", raw_zip, apk_out], check=True)
+              subprocess.run([os.path.join(build_tools, "zipalign"), "-f", "-p", "4", raw_zip, apk_out], check=True)
 
           patch_apk("sys_patch/MiuiSystemUI.apk", "com/android/systemui/SystemUIApplication.smali", 5, "sys_patch/out/MiuiSystemUI.apk")
           patch_apk("sys_patch/MiuiHome.apk", "com/miui/home/MainApplication.smali", 4, "sys_patch/out/MiuiHome.apk")

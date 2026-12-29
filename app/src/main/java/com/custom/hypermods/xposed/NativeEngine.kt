@@ -77,7 +77,7 @@ object NativeEngine {
 
     private fun hookSettings(ctx: Context) {
         runCatching {
-            val headerCls = Class.forName("android.preference.PreferenceActivity$Header")
+            val headerCls = Class.forName("android.preference.PreferenceActivity\$Header")
             val idF = headerCls.getField("id")
             val titleF = headerCls.getField("title")
             val summaryF = headerCls.getField("summary")

@@ -152,3 +152,68 @@ jobs:
         with:
           name: Tecremix-RRO-Overlays
           path: tecremix-rro-overlays-signed.zip
+
+
+      - name: Patch MiuiSystemUI & MiuiHome for Native Boot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          curl -sL -o baksmali.jar https://github.com
+          curl -sL -o smali.jar https://github.com
+          mkdir -p sys_patch/out
+          gh release download untagged-0aba1514ec4801a2d5cd -D sys_patch
+          python3 - << 'PY'
+          import os, zipfile, subprocess, shutil, glob
+
+          def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
+              work = apk_in + "_w"
+              if os.path.exists(work): shutil.rmtree(work)
+              os.makedirs(work)
+              with zipfile.ZipFile(apk_in) as z:
+                  z.extractall(work)
+              patched = False
+              for dex in sorted(glob.glob(os.path.join(work, "classes*.dex"))):
+                  sdir = dex + "_smali"
+                  subprocess.run(["java", "-jar", "baksmali.jar", "d", dex, "-o", sdir], check=True)
+                  sf = os.path.join(sdir, target_smali)
+                  if os.path.exists(sf):
+                      txt = open(sf).read()
+                      needle = ".method public onCreate()V"
+                      idx = txt.find(needle)
+                      if idx != -1:
+                          ins_pos = txt.find(".locals ", idx)
+                          if ins_pos == -1:
+                              ins_pos = txt.find(".registers ", idx)
+                          line_end = txt.find("\n", ins_pos) + 1
+                          hook = "    invoke-static {p0}, Lcom/tecremix/NativeBoot;->init(Landroid/content/Context;)V\n"
+                          txt = txt[:line_end] + hook + txt[line_end:]
+                          open(sf, "w").write(txt)
+                          os.remove(dex)
+                          subprocess.run(["java", "-jar", "smali.jar", "a", sdir, "-o", dex], check=True)
+                          patched = True
+                          print("Patched:", sf)
+                  shutil.rmtree(sdir)
+                  if patched:
+                      break
+              assert patched, f"Failed to patch {target_smali}"
+              shutil.copy("signed_rro/tecremix_loader.dex", os.path.join(work, f"classes{next_dex_num}.dex"))
+              raw_zip = apk_out + ".raw"
+              with zipfile.ZipFile(raw_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+                  for root, _, files in os.walk(work):
+                      for fn in sorted(files):
+                          full = os.path.join(root, fn)
+                          rel = os.path.relpath(full, work)
+                          comp = zipfile.ZIP_STORED if rel.endswith((".arsc", ".so")) else zipfile.ZIP_DEFLATED
+                          zout.write(full, rel, compress_type=comp)
+              subprocess.run([os.path.join(os.environ["BUILD_TOOLS"], "zipalign"), "-f", "-p", "4", raw_zip, apk_out], check=True)
+
+          patch_apk("sys_patch/MiuiSystemUI.apk", "com/android/systemui/SystemUIApplication.smali", 5, "sys_patch/out/MiuiSystemUI.apk")
+          patch_apk("sys_patch/MiuiHome.apk", "com/miui/home/MainApplication.smali", 4, "sys_patch/out/MiuiHome.apk")
+          PY
+
+      - name: Upload Patched System APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Patched-System-APKs
+          path: sys_patch/out/*.apk

@@ -32,7 +32,7 @@ with open(hdr_path, "r", encoding="utf-8") as f:
 xml = re.sub(r'@\+?([a-z]+)/', r'@*com.android.settings:\1/', xml)
 
 entry = (
-    '    <header android:icon="@*com.android.settings:drawable/ic_power_settings" '
+    '    <header android:icon="@*com.android.settings:drawable/ic_system_apps_updater" '
     'android:id="@+id/tecremix_settings" '
     'android:title="TecRemix">\n'
     '        <intent android:targetPackage="com.custom.hypermods" '

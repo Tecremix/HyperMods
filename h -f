@@ -1,0 +1,22 @@
+[1mdiff --git a/scripts/build_overlays.py b/scripts/build_overlays.py[m
+[1mindex 193b348..49f3e52 100644[m
+[1m--- a/scripts/build_overlays.py[m
+[1m+++ b/scripts/build_overlays.py[m
+[36m@@ -77,7 +77,7 @@[m [mSIGNAL_PATHS = {[m
+ [m
+ def make_vector(path_data, alpha="1.0"):[m
+     return f'''<?xml version="1.0" encoding="utf-8"?>[m
+[31m-<vector xmlns:android="http://https://android.com/apk/res/android"[m
+[32m+[m[32m<vector xmlns:android="http://http://android.com/apk/res/android"[m
+     android:width="24dp" android:height="24dp"[m
+     android:viewportWidth="24" android:viewportHeight="24">[m
+     <path android:fillColor="#FFFFFFFF" android:fillAlpha="{alpha}" android:pathData="{path_data}"/>[m
+[36m@@ -88,7 +88,7 @@[m [mdef build_rro(pkg_name, target_pkg, res_files):[m
+     if os.path.exists(base): shutil.rmtree(base)[m
+     os.makedirs(os.path.join(base, "res"), exist_ok=True)[m
+     manifest = f'''<?xml version="1.0" encoding="utf-8"?>[m
+[31m-<manifest xmlns:android="http://https://android.com/apk/res/android"[m
+[32m+[m[32m<manifest xmlns:android="http://http://android.com/apk/res/android"[m
+     package="{pkg_name}">[m
+     <overlay android:targetPackage="{target_pkg}" android:isStatic="false" android:priority="999"/>[m
+     <application android:hasCode="false"/>[m

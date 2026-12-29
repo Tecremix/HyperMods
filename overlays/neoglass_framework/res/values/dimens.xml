@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="config_dialogCornerRadius">30.0dp</dimen>
+    <dimen name="config_bottomDialogCornerRadius">32.0dp</dimen>
+    <dimen name="config_alertDialogCornerRadius">30.0dp</dimen>
+    <dimen name="config_buttonCornerRadius">24.0dp</dimen>
+    <dimen name="config_progressBarCornerRadius">12.0dp</dimen>
+</resources>

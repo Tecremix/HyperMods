@@ -29,8 +29,10 @@ hdr_path = "build_tmp/settings_dec/res/xml/settings_headers.xml"
 with open(hdr_path, "r", encoding="utf-8") as f:
     xml = f.read()
 
+xml = re.sub(r'@\+?([a-z]+)/', r'@*com.android.settings:\1/', xml)
+
 entry = (
-    '    <header android:icon="@android:drawable/sym_def_app_icon" '
+    '    <header android:icon="@*com.android.settings:drawable/ic_power_settings" '
     'android:id="@+id/tecremix_settings" '
     'android:title="TecRemix">\n'
     '        <intent android:targetPackage="com.custom.hypermods" '
@@ -44,8 +46,11 @@ else:
     xml = xml.replace("</preference-headers>", entry + "</preference-headers>")
 
 os.makedirs("overlays/tecremix_settings/res/xml", exist_ok=True)
+os.makedirs("overlays/tecremix_settings/res/values", exist_ok=True)
 with open("overlays/tecremix_settings/res/xml/settings_headers.xml", "w", encoding="utf-8") as f:
     f.write(xml)
+with open("overlays/tecremix_settings/res/values/ids.xml", "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <item type="id" name="tecremix_settings" />\n</resources>\n')
 
 subprocess.run([os.path.join(BUILD_TOOLS, "aapt2"), "compile", "--dir", "overlays/tecremix_settings/res", "-o", "build_tmp/settings_rro_res.zip"], check=True)
 subprocess.run([os.path.join(BUILD_TOOLS, "aapt2"), "link", "-o", "build_tmp/tecremix_settings.apk", "-I", ANDROID_JAR, "-I", "base_apks/Settings.apk", "--manifest", "overlays/tecremix_settings/AndroidManifest.xml", "build_tmp/settings_rro_res.zip"], check=True)

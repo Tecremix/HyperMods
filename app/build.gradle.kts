@@ -12,8 +12,9 @@ android {
         applicationId = "com.custom.hypermods"
         minSdk = 34
         targetSdk = 36
-        versionCode = 3
-        versionName = "3.0-HOS4"
+        versionCode = 4
+        versionName = "4.0-NativeHOS4"
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     buildTypes {
@@ -26,16 +27,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-    buildFeatures {
-        compose = true
+    kotlinOptions { jvmTarget = "17" }
+    buildFeatures { compose = true }
+    packaging {
+        jniLibs { useLegacyPackaging = true }
     }
 }
 
 dependencies {
-    compileOnly(files("libs/xposed-api.jar"))
+    implementation("top.canyie.pine:core:0.3.0")
+    implementation("top.canyie.pine:xposed:0.2.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.10.0")
     implementation(platform("androidx.compose:compose-bom:2025.01.00"))

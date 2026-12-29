@@ -1,4 +1,4 @@
-import os, zipfile, subprocess, shutil, glob
+import os, re, zipfile, subprocess, shutil, glob
 
 build_tools = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
 cp = "app/build/smali/*"
@@ -16,9 +16,9 @@ def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
         sf = os.path.join(sdir, target_smali)
         if os.path.exists(sf):
             txt = open(sf).read()
-            needle = ".method public onCreate()V"
-            idx = txt.find(needle)
-            if idx != -1:
+            m = re.search(r'\.method [^\n]*\bonCreate\(\)V', txt)
+            if m:
+                idx = m.start()
                 ins_pos = txt.find(".locals ", idx)
                 if ins_pos == -1:
                     ins_pos = txt.find(".registers ", idx)
@@ -29,7 +29,7 @@ def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
                 os.remove(dex)
                 subprocess.run(["java", "-cp", cp, "com.android.tools.smali.smali.Main", "a", sdir, "-o", dex], check=True)
                 patched = True
-                print("Patched:", sf)
+                print("Patched:", sf, "method:", m.group(0))
         shutil.rmtree(sdir)
         if patched:
             break

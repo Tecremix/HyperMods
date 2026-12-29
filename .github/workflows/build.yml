@@ -32,12 +32,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release download -R google/smali -p "*baksmali*.jar" -D smali_libs
-          gh release download -R google/smali -p "*smali-3*.jar" -D smali_libs
+          gh release download -R google/smali -p "*baksmali*fat*.jar" -D smali_libs || gh release download -R google/smali -p "*baksmali*.jar" -D smali_libs
+          gh release download -R google/smali -p "smali-*fat*.jar" -D smali_libs || gh release download -R google/smali -p "smali-*.jar" -D smali_libs
           gh release download -R iBotPeaches/Apktool -p "apktool_*.jar" -D smali_libs
           mv smali_libs/*baksmali*.jar smali_libs/baksmali.jar
-          mv smali_libs/smali-3*.jar smali_libs/smali.jar
+          mv smali_libs/smali-*.jar smali_libs/smali.jar
           mv smali_libs/apktool_*.jar smali_libs/apktool.jar
+          ls -lh smali_libs/
 
       - name: Build TecRemix App
         run: gradle assembleRelease

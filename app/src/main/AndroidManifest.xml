@@ -9,17 +9,36 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <application
         android:label="TecRemix"
+        android:icon="@android:drawable/sym_def_app_icon"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar"
         android:extractNativeLibs="true"
         tools:replace="android:extractNativeLibs"
         android:exported="true">
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity
+            android:name=".MainActivity"
+            android:label="TecRemix"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="com.custom.hypermods.SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.homepage" />
+            <meta-data
+                android:name="com.android.settings.title"
+                android:value="TecRemix" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:value="HyperOS 4 Edition • NeoGlass &amp; Tweaks" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@android:drawable/sym_def_app_icon" />
         </activity>
     </application>
 </manifest>

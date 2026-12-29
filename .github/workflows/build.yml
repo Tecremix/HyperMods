@@ -18,6 +18,79 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Build local Xposed compileOnly JAR
+        run: |
+          ANDROID_JAR=$(ls -d $ANDROID_HOME/platforms/android-* | tail -n 1)/android.jar
+          mkdir -p xposed_stub/de/robv/android/xposed/callbacks app/libs
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/callbacks/XC_LoadPackage.java
+          package de.robv.android.xposed.callbacks;
+          import android.content.pm.ApplicationInfo;
+          public abstract class XC_LoadPackage {
+              public static final class LoadPackageParam {
+                  public String packageName;
+                  public String processName;
+                  public ClassLoader classLoader;
+                  public ApplicationInfo appInfo;
+                  public boolean isFirstApplication;
+              }
+          }
+          JAVA
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/IXposedHookLoadPackage.java
+          package de.robv.android.xposed;
+          import de.robv.android.xposed.callbacks.XC_LoadPackage;
+          public interface IXposedHookLoadPackage {
+              void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable;
+          }
+          JAVA
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/XC_MethodHook.java
+          package de.robv.android.xposed;
+          import java.lang.reflect.Member;
+          public abstract class XC_MethodHook {
+              public static final class MethodHookParam {
+                  public Member method;
+                  public Object thisObject;
+                  public Object[] args;
+                  public Object getResult() { return null; }
+                  public void setResult(Object result) {}
+                  public Throwable getThrowable() { return null; }
+                  public void setThrowable(Throwable throwable) {}
+              }
+              protected void beforeHookedMethod(MethodHookParam param) throws Throwable {}
+              protected void afterHookedMethod(MethodHookParam param) throws Throwable {}
+          }
+          JAVA
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/XC_MethodReplacement.java
+          package de.robv.android.xposed;
+          public abstract class XC_MethodReplacement extends XC_MethodHook {
+              protected abstract Object replaceHookedMethod(MethodHookParam param) throws Throwable;
+              public static XC_MethodReplacement returnConstant(final Object result) {
+                  return new XC_MethodReplacement() {
+                      protected Object replaceHookedMethod(MethodHookParam param) { return result; }
+                  };
+              }
+          }
+          JAVA
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/XposedHelpers.java
+          package de.robv.android.xposed;
+          public final class XposedHelpers {
+              public static Class<?> findClassIfExists(String className, ClassLoader classLoader) { return null; }
+              public static Object findAndHookMethod(Class<?> clazz, String methodName, Object... parameterTypesAndCallback) { return null; }
+              public static Object findAndHookMethod(String className, ClassLoader classLoader, String methodName, Object... parameterTypesAndCallback) { return null; }
+              public static Object getObjectField(Object obj, String fieldName) { return null; }
+              public static Object callMethod(Object obj, String methodName, Object... args) { return null; }
+          }
+          JAVA
+          cat << 'JAVA' > xposed_stub/de/robv/android/xposed/XposedBridge.java
+          package de.robv.android.xposed;
+          import java.util.Set;
+          public final class XposedBridge {
+              public static Set<Object> hookAllMethods(Class<?> hookClass, String methodName, XC_MethodHook callback) { return null; }
+          }
+          JAVA
+          javac -cp "$ANDROID_JAR" xposed_stub/de/robv/android/xposed/callbacks/*.java xposed_stub/de/robv/android/xposed/*.java
+          jar cf app/libs/xposed-api.jar -C xposed_stub .
+          rm -rf xposed_stub
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:

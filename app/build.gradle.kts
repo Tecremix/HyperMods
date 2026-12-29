@@ -12,8 +12,8 @@ android {
         applicationId = "com.custom.hypermods"
         minSdk = 34
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0-TecRemix"
+        versionCode = 3
+        versionName = "3.0-HOS4"
     }
 
     buildTypes {
@@ -35,6 +35,7 @@ android {
 }
 
 dependencies {
+    compileOnly(files("libs/xposed-api.jar"))
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.10.0")
     implementation(platform("androidx.compose:compose-bom:2025.01.00"))

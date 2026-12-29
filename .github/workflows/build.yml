@@ -29,10 +29,15 @@ jobs:
           gh release download sys-base -D base_apks
 
       - name: Download Smali & Apktool
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sL https://github.com -o smali_libs/baksmali.jar
-          curl -sL https://github.com -o smali_libs/smali.jar
-          curl -sL https://github.com -o smali_libs/apktool.jar
+          gh release download -R google/smali -p "*baksmali*.jar" -D smali_libs
+          gh release download -R google/smali -p "*smali-3*.jar" -D smali_libs
+          gh release download -R iBotPeaches/Apktool -p "apktool_*.jar" -D smali_libs
+          mv smali_libs/*baksmali*.jar smali_libs/baksmali.jar
+          mv smali_libs/smali-3*.jar smali_libs/smali.jar
+          mv smali_libs/apktool_*.jar smali_libs/apktool.jar
 
       - name: Build TecRemix App
         run: gradle assembleRelease

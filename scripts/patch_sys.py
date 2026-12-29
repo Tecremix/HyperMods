@@ -43,6 +43,7 @@ if "hyperai" in xml.lower():
 else:
     xml = xml.replace("</preference-headers>", entry + "</preference-headers>")
 
+os.makedirs("overlays/tecremix_settings/res/xml", exist_ok=True)
 with open("overlays/tecremix_settings/res/xml/settings_headers.xml", "w", encoding="utf-8") as f:
     f.write(xml)
 

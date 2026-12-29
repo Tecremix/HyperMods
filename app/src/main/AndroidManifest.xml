@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://android.com"
+    xmlns:tools="http://android.com"
     android:sharedUserId="android.uid.system">
+    <uses-sdk tools:overrideLibrary="top.canyie.pine" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -8,6 +10,8 @@
     <application
         android:label="TecRemix"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:extractNativeLibs="true"
+        tools:replace="android:extractNativeLibs"
         android:exported="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

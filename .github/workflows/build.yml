@@ -160,7 +160,7 @@ jobs:
         run: |
           gradle copySmaliJars --no-daemon
           mkdir -p sys_patch/out
-          gh release download untagged-0aba1514ec4801a2d5cd -D sys_patch
+          gh release download sys-base -D sys_patch
           python3 scripts/patch_sys.py
 
       - name: Upload Patched System APKs

@@ -1,7 +1,12 @@
 import os, re, zipfile, subprocess, shutil, glob
 
 BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
-SMALI_CP = "smali_libs/*"
+import zipfile as _zf
+with _zf.ZipFile("smali_libs/apktool.jar") as _z:
+    _names = _z.namelist()
+BAK_MAIN = "org.jf.baksmali.Main" if "org/jf/baksmali/Main.class" in _names else BAK_MAIN
+SMA_MAIN = "org.jf.smali.Main" if "org/jf/smali/Main.class" in _names else SMA_MAIN
+
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     meta_dir = src_dir + "_meta"
@@ -32,7 +37,7 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
     patched = False
     for dex in dex_list:
         sdir = dex + "_s"
-        subprocess.run(["java", "-cp", "smali_libs/apktool.jar", "com.android.tools.smali.baksmali.Main", "d", dex, "-o", sdir], check=True)
+        subprocess.run(["java", "-cp", "smali_libs/apktool.jar", BAK_MAIN, "d", dex, "-o", sdir], check=True)
         for target_smali in candidates:
             sf = os.path.join(sdir, target_smali)
             if os.path.exists(sf):
@@ -47,7 +52,7 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
                     txt = txt[:line_end] + hook + txt[line_end:]
                     open(sf, "w").write(txt)
                     os.remove(dex)
-                    subprocess.run(["java", "-cp", "smali_libs/apktool.jar", "com.android.tools.smali.smali.Main", "a", sdir, "-o", dex], check=True)
+                    subprocess.run(["java", "-cp", "smali_libs/apktool.jar", SMA_MAIN, "a", sdir, "-o", dex], check=True)
                     patched = True
                     print("Patched:", target_smali)
                     break

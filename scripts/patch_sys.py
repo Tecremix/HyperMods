@@ -61,7 +61,8 @@ def patch_app_boot(apk_in, extra_candidates, apk_out, stock_settings):
                     ins = txt.find(".locals ", idx)
                     if ins == -1: ins = txt.find(".registers ", idx)
                     line_end = txt.find("\n", ins) + 1
-                    hook = "    invoke-static {p0}, Lcom/tecremix/NativeBoot;->init(Landroid/content/Context;)V\n"
+                    reg = "p1" if "attachBaseContext" in m.group(0) else "p0"
+                    hook = f"    invoke-static {{{reg}}}, Lcom/tecremix/NativeBoot;->init(Landroid/content/Context;)V\n"
                     txt = txt[:line_end] + hook + txt[line_end:]
                     open(sf, "w", encoding="utf-8").write(txt)
                     os.remove(dex)

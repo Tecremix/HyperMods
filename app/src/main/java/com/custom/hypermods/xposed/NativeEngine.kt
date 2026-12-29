@@ -77,42 +77,64 @@ object NativeEngine {
 
     private fun hookSettings(ctx: Context) {
         runCatching {
-            val pgCls = Class.forName("androidx.preference.PreferenceGroup")
-            val prefCls = Class.forName("androidx.preference.Preference")
-            val addM = pgCls.getDeclaredMethod("addPreference", prefCls)
-            val getKeyM = prefCls.getMethod("getKey")
-            val getCtxM = prefCls.getMethod("getContext")
-            val setKeyM = prefCls.getMethod("setKey", String::class.java)
-            val setTitleM = prefCls.getMethod("setTitle", CharSequence::class.java)
-            val setSummaryM = prefCls.getMethod("setSummary", CharSequence::class.java)
-            val setOrderM = prefCls.getMethod("setOrder", Int::class.javaPrimitiveType)
-            val setIntentM = prefCls.getMethod("setIntent", Intent::class.java)
-            val findM = pgCls.getMethod("findPreference", CharSequence::class.java)
+            val headerCls = Class.forName("android.preference.PreferenceActivity$Header")
+            val idF = headerCls.getField("id")
+            val titleF = headerCls.getField("title")
+            val summaryF = headerCls.getField("summary")
+            val iconF = headerCls.getField("iconRes")
+            val intentF = headerCls.getField("intent")
 
-            Pine.hook(addM, object : MethodHook() {
-                override fun beforeCall(cf: Pine.CallFrame) {
-                    val pref = cf.args[0] ?: return
-                    val key = getKeyM.invoke(pref) as? String ?: return
-                    if (key == "tecremix_entry") return
-                    if (key == "my_device" || key == "about_phone" || key == "top_level_about_device" || key == "xiaomi_account") {
-                        val group = cf.thisObject ?: return
-                        if (findM.invoke(group, "tecremix_entry") != null) return
-                        val pCtx = getCtxM.invoke(pref) as Context
-                        val trPref = prefCls.getConstructor(Context::class.java).newInstance(pCtx)
-                        setKeyM.invoke(trPref, "tecremix_entry")
-                        setTitleM.invoke(trPref, "TecRemix")
-                        setSummaryM.invoke(trPref, "HyperOS 4 Edition • NeoGlass & Tweaks")
-                        setOrderM.invoke(trPref, -100)
-                        val intent = Intent().apply {
-                            component = ComponentName("com.custom.hypermods", "com.custom.hypermods.MainActivity")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        setIntentM.invoke(trPref, intent)
-                        addM.invoke(group, trPref)
-                        Log.i(TAG, "Injected TecRemix menu item before $key")
+            fun makeHeader(): Any {
+                val res = ctx.resources
+                var hid = res.getIdentifier("manufacturer_settings", "id", "com.android.settings")
+                if (hid == 0) hid = res.getIdentifier("operator_settings", "id", "com.android.settings")
+                if (hid == 0) hid = 0x7f0a0001
+                var icon = res.getIdentifier("ic_settings_development", "drawable", "com.android.settings")
+                if (icon == 0) icon = res.getIdentifier("ic_settings_about", "drawable", "com.android.settings")
+                val h = headerCls.getConstructor().newInstance()
+                idF.setLong(h, hid.toLong())
+                titleF.set(h, "TecRemix")
+                summaryF.set(h, "HyperOS 4 Edition • NeoGlass & Tweaks")
+                if (icon != 0) iconF.setInt(h, icon)
+                intentF.set(h, Intent().apply {
+                    component = ComponentName("com.custom.hypermods", "com.custom.hypermods.MainActivity")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                })
+                return h
+            }
+
+            fun injectToList(list: MutableList<Any>, src: String) {
+                if (list.any { titleF.get(it)?.toString() == "TecRemix" }) return
+                val idx = (list.size / 2).coerceIn(0, list.size)
+                list.add(idx, makeHeader())
+                Log.i(TAG, "Injected TecRemix header via $src at $idx/${list.size}")
+            }
+
+            val miuiSettings = runCatching { Class.forName("com.android.settings.MiuiSettings") }.getOrNull()
+            val updM = miuiSettings?.declaredMethods?.firstOrNull {
+                it.name == "updateHeaderList" && it.parameterTypes.size == 1 && List::class.java.isAssignableFrom(it.parameterTypes[0])
+            }
+            if (updM != null) {
+                Pine.hook(updM, object : MethodHook() {
+                    override fun afterCall(cf: Pine.CallFrame) {
+                        @Suppress("UNCHECKED_CAST")
+                        val list = cf.args[0] as? MutableList<Any> ?: return
+                        injectToList(list, "updateHeaderList")
                     }
-                }
-            })
+                })
+                Log.i(TAG, "Hooked MiuiSettings.updateHeaderList")
+            } else {
+                val paCls = Class.forName("android.preference.PreferenceActivity")
+                val loadM = paCls.getDeclaredMethod("loadHeadersFromResource", Int::class.javaPrimitiveType, List::class.java)
+                Pine.hook(loadM, object : MethodHook() {
+                    override fun afterCall(cf: Pine.CallFrame) {
+                        @Suppress("UNCHECKED_CAST")
+                        val list = cf.args[1] as? MutableList<Any> ?: return
+                        injectToList(list, "loadHeadersFromResource")
+                    }
+                })
+                Log.i(TAG, "Hooked PreferenceActivity.loadHeadersFromResource")
+            }
         }.onFailure { Log.e(TAG, "Settings hook error", it) }
     }
 }

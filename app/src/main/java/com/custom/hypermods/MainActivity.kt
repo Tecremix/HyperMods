@@ -8,9 +8,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -62,12 +62,16 @@ fun TecremixHomeScreen(onNavigate: (String) -> Unit) {
         topBar = {
             TopAppBar(
                 title = "Tecremix",
+                scrollBehavior = scrollBehavior
+            )
         }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)
+                .padding(top = paddingValues.calculateTopPadding())
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+        ) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
                 Card(

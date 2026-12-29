@@ -1,9 +1,9 @@
 package com.custom.hypermods.screens
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.custom.hypermods.PrefsHelper
@@ -44,12 +44,16 @@ fun StatusBarScreen(onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = "Строка состояния",
+                scrollBehavior = scrollBehavior
+            )
         }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)
+                .padding(top = paddingValues.calculateTopPadding())
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+        ) {
             item {
                 SmallTitle(text = "Часы и батарея")
                 Card(modifier = Modifier.padding(horizontal = 12.dp)) {

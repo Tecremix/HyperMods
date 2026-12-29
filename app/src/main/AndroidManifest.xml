@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://https://android.comapk/res/android"
-    xmlns:tools="http://https://android.comtools"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:sharedUserId="android.uid.system">
     <uses-sdk tools:overrideLibrary="top.canyie.pine" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />

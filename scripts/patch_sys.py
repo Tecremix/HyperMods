@@ -1,7 +1,7 @@
 import os, re, zipfile, subprocess, shutil, glob
 
 BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
-SMALI_CP = ":".join([j for j in [j for j in glob.glob("smali_libs/*.jar") if not j.endswith("apktool.jar")] if not j.endswith("apktool.jar")])
+SMALI_CP = ":".join([j for j in glob.glob("smali_libs/*.jar") if not j.endswith("apktool.jar")])
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     meta_dir = src_dir + "_meta"
@@ -24,7 +24,7 @@ def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     subprocess.run([os.path.join(BUILD_TOOLS, "zipalign"), "-f", "-p", "4", raw_zip, out_apk], check=True)
     os.remove(raw_zip)
 
-def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
+def patch_app_boot(apk_in, candidates, apk_out, stock_settings, optional=False):
     work = apk_in + "_w"
     if os.path.exists(work): shutil.rmtree(work)
     with zipfile.ZipFile(apk_in) as z: z.extractall(work)
@@ -53,30 +53,37 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
                     break
         shutil.rmtree(sdir)
         if patched: break
-    assert patched, f"Not found entry in {candidates}"
-    next_idx = len(dex_list) + 1
-    shutil.copy("build_tmp/tecremix_loader.dex", os.path.join(work, f"classes{next_idx}.dex"))
+    if not patched and not optional:
+        raise AssertionError(f"Not found entry in {candidates}")
+    if patched:
+        next_idx = len(dex_list) + 1
+        shutil.copy("build_tmp/tecremix_loader.dex", os.path.join(work, f"classes{next_idx}.dex"))
     repack_with_metainfo(work, stock_settings, apk_out)
 
 def patch_settings_menu(settings_in, settings_out):
-    dec = "build_tmp/settings_dec"
-    if os.path.exists(dec): shutil.rmtree(dec)
-    subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "d", "-f", "-r", "-s", settings_in, "-o", dec], check=True)
-    for root, _, files in os.walk(os.path.join(dec, "res", "xml")):
-        for fn in files:
-            p = os.path.join(root, fn)
-            txt = open(p, encoding="utf-8", errors="ignore").read()
-            if "com.xiaomi.aicr" in txt or "hyper_ai" in txt.lower() or "miui_settings" in fn:
-                if "<PreferenceScreen" in txt and "TecRemix" not in txt:
-                    entry = '    <Preference android:title="TecRemix" android:summary="HyperOS 4 Edition • NeoGlass" android:key="tecremix_entry"><intent android:action="com.custom.hypermods.SETTINGS" android:targetPackage="com.custom.hypermods" android:targetClass="com.custom.hypermods.MainActivity" /></Preference>\n'
-                    txt = re.sub(r'(<PreferenceScreen[^>]*>\s*)', r'\1' + entry, txt, count=1)
-                    open(p, "w", encoding="utf-8").write(txt)
-    built = "build_tmp/settings_built.apk"
-    subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "b", "--use-aapt2", dec, "-o", built], check=True)
-    w = "build_tmp/settings_w"
-    if os.path.exists(w): shutil.rmtree(w)
-    with zipfile.ZipFile(built) as z: z.extractall(w)
-    repack_with_metainfo(w, settings_in, settings_out)
+    try:
+        dec = "build_tmp/settings_dec"
+        if os.path.exists(dec): shutil.rmtree(dec)
+        subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "d", "-f", "-r", "-s", settings_in, "-o", dec], check=True)
+        for root, _, files in os.walk(os.path.join(dec, "res", "xml")):
+            for fn in files:
+                p = os.path.join(root, fn)
+                txt = open(p, encoding="utf-8", errors="ignore").read()
+                if "com.xiaomi.aicr" in txt.lower() or "hyper_ai" in txt.lower() or "miui_settings" in fn:
+                    if "<PreferenceScreen" in txt and "TecRemix" not in txt:
+                        entry = '    <Preference android:title="TecRemix" android:summary="HyperOS 4 Edition • NeoGlass" android:key="tecremix_entry"><intent android:action="com.custom.hypermods.SETTINGS" android:targetPackage="com.custom.hypermods" android:targetClass="com.custom.hypermods.MainActivity" /></Preference>\n'
+                        txt = re.sub(r'(<PreferenceScreen[^>]*>\s*)', r'\1' + entry, txt, count=1)
+                        open(p, "w", encoding="utf-8").write(txt)
+        built = "build_tmp/settings_built.apk"
+        subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "b", "--use-aapt2", dec, "-o", built], check=True)
+        w = "build_tmp/settings_w"
+        if os.path.exists(w): shutil.rmtree(w)
+        with zipfile.ZipFile(built) as z: z.extractall(w)
+        repack_with_metainfo(w, settings_in, settings_out)
+        print("Settings XML patched via apktool")
+    except Exception as e:
+        print("Apktool Settings fallback to DEX hook:", e)
+        patch_app_boot(settings_in, ["com/android/settings/SettingsApplication.smali", "com/android/settings/MiuiSettings.smali"], settings_out, settings_in, optional=True)
 
 os.makedirs("out_rom/system_ext/priv-app/TecRemix", exist_ok=True)
 os.makedirs("out_rom/system_ext/priv-app/MiuiSystemUI", exist_ok=True)

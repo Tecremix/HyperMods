@@ -1,0 +1,11 @@
+.gradle/
+build/
+app/build/
+work/
+11/
+tmp_rro/
+build_overlays/
+signed_rro/
+*.apk
+*.zip
+*.jks

@@ -10,6 +10,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://xposed.info")
     }
 }
 rootProject.name = "HyperMods"

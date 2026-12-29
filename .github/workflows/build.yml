@@ -1,4 +1,4 @@
-name: Build HyperMods APK
+name: Build HyperMods APK & RRO Overlays
 
 on:
   push:
@@ -26,8 +26,30 @@ jobs:
       - name: Build Release APK
         run: gradle assembleRelease
 
+      - name: Build & Sign RRO Overlays (Kai, Victor, Sam, iOS, AOSP, Glass)
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          export AAPT2_PATH="$BUILD_TOOLS/aapt2"
+          export ANDROID_JAR=$(ls -d $ANDROID_HOME/platforms/android-* | tail -n 1)/android.jar
+          python3 scripts/build_overlays.py
+          keytool -genkey -v -keystore debug.jks -alias tecremix -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Tecremix,O=Custom,C=RU"
+          mkdir -p signed_rro
+          for apk in build_overlays/*.apk; do
+            base=$(basename "$apk")
+            "$BUILD_TOOLS/zipalign" -p 4 "$apk" "signed_rro/aligned_$base"
+            "$BUILD_TOOLS/apksigner" sign --ks debug.jks --ks-pass pass:android --out "signed_rro/$base" "signed_rro/aligned_$base"
+            rm -f "signed_rro/aligned_$base"
+          done
+          cd signed_rro && zip -r ../tecremix-rro-overlays-signed.zip *.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: HyperMods-unsigned-release
           path: app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Upload RRO Overlays artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tecremix-RRO-Overlays
+          path: tecremix-rro-overlays-signed.zip

@@ -11,6 +11,8 @@ import android.widget.Toast
 data class IconPackInfo(val packageName: String, val label: String, val icon: Drawable)
 
 object PrefsHelper {
+    fun isXposedActive(): Boolean = false
+
     fun getSystemInt(c: Context, k: String, d: Int): Int = try { Settings.System.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }
     fun putSystemInt(c: Context, k: String, v: Int) { try { Settings.System.putInt(c.contentResolver, k, v) } catch (_: Exception) {} }
     fun getSystemString(c: Context, k: String, d: String): String = try { Settings.System.getString(c.contentResolver, k) ?: d } catch (_: Exception) { d }
@@ -52,9 +54,7 @@ object PrefsHelper {
             val list = pm.queryIntentActivities(Intent(action), PackageManager.GET_META_DATA)
             for (ri in list) {
                 val pkg = ri.activityInfo.packageName
-                if (!found.containsKey(pkg)) {
-                    found[pkg] = IconPackInfo(pkg, ri.loadLabel(pm).toString(), ri.loadIcon(pm))
-                }
+                if (!found.containsKey(pkg)) found[pkg] = IconPackInfo(pkg, ri.loadLabel(pm).toString(), ri.loadIcon(pm))
             }
         }
         return found.values.sortedBy { it.label }
@@ -62,12 +62,8 @@ object PrefsHelper {
 
     fun switchOverlayGroup(allOverlays: List<String>, activeOverlay: String?) {
         val sb = StringBuilder()
-        for (ov in allOverlays) {
-            if (ov != activeOverlay) sb.append("cmd overlay disable ").append(ov).append("; ")
-        }
-        if (!activeOverlay.isNullOrEmpty()) {
-            sb.append("cmd overlay enable --user 0 ").append(activeOverlay).append("; ")
-        }
+        for (ov in allOverlays) if (ov != activeOverlay) sb.append("cmd overlay disable ").append(ov).append("; ")
+        if (!activeOverlay.isNullOrEmpty()) sb.append("cmd overlay enable --user 0 ").append(activeOverlay).append("; ")
         runShell(sb.toString(), silent = true)
     }
 }

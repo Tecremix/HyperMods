@@ -33,3 +33,13 @@ android.lint {
     checkReleaseBuilds = false
     abortOnError = false
 }
+
+val smaliTool by configurations.creating
+dependencies {
+    smaliTool("com.android.tools.smali:smali:3.0.9")
+    smaliTool("com.android.tools.smali:smali-baksmali:3.0.9")
+}
+tasks.register<Copy>("copySmali") {
+    from(smaliTool)
+    into("${rootProject.projectDir}/smali_libs")
+}

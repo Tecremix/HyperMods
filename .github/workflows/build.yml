@@ -37,7 +37,7 @@ jobs:
           unzip -tq smali_libs/apktool.jar
 
       - name: Build TecRemix App
-        run: gradle assembleRelease
+        run: gradle assembleRelease copySmali
 
       - name: Compile RRO Overlay & Boot Stub
         run: |
@@ -67,6 +67,7 @@ jobs:
 
       - name: Patch System APKs & Repack with Stock META-INF
         run: |
+          java -jar smali_libs/apktool.jar if "$ANDROID_HOME/platforms/android-35/android.jar"
           python3 scripts/patch_sys.py
           mkdir -p out_rom/system_ext/etc/permissions
           cat << 'XML' > out_rom/system_ext/etc/permissions/privapp-permissions-tecremix.xml

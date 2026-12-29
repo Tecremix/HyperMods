@@ -1,6 +1,7 @@
 import os, re, zipfile, subprocess, shutil, glob
 
 BUILD_TOOLS = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
+SMALI_CP = ":".join(glob.glob("smali_libs/*.jar"))
 
 def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     meta_dir = src_dir + "_meta"
@@ -24,11 +25,14 @@ def repack_with_metainfo(src_dir, metainfo_apk, out_apk):
     os.remove(raw_zip)
 
 def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
-    dec = apk_in + "_dec"
-    if os.path.exists(dec): shutil.rmtree(dec)
-    subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "d", "-f", "-r", apk_in, "-o", dec], check=True)
+    work = apk_in + "_w"
+    if os.path.exists(work): shutil.rmtree(work)
+    with zipfile.ZipFile(apk_in) as z: z.extractall(work)
+    dex_list = sorted(glob.glob(os.path.join(work, "classes*.dex")))
     patched = False
-    for sdir in sorted(glob.glob(os.path.join(dec, "smali*"))):
+    for dex in dex_list:
+        sdir = dex + "_s"
+        subprocess.run(["java", "-cp", SMALI_CP, "com.android.tools.smali.baksmali.Main", "d", dex, "-o", sdir], check=True)
         for target_smali in candidates:
             sf = os.path.join(sdir, target_smali)
             if os.path.exists(sf):
@@ -42,17 +46,14 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
                     hook = "    invoke-static {p0}, Lcom/tecremix/NativeBoot;->init(Landroid/content/Context;)V\n"
                     txt = txt[:line_end] + hook + txt[line_end:]
                     open(sf, "w", encoding="utf-8").write(txt)
+                    os.remove(dex)
+                    subprocess.run(["java", "-cp", SMALI_CP, "com.android.tools.smali.smali.Main", "a", sdir, "-o", dex], check=True)
                     patched = True
-                    print("Patched:", sf)
+                    print("Patched:", target_smali)
                     break
+        shutil.rmtree(sdir)
         if patched: break
     assert patched, f"Not found entry in {candidates}"
-    built = apk_in + "_built.apk"
-    subprocess.run(["java", "-jar", "smali_libs/apktool.jar", "b", "--use-aapt2", dec, "-o", built], check=True)
-    work = apk_in + "_w"
-    if os.path.exists(work): shutil.rmtree(work)
-    with zipfile.ZipFile(built) as z: z.extractall(work)
-    dex_list = glob.glob(os.path.join(work, "classes*.dex"))
     next_idx = len(dex_list) + 1
     shutil.copy("build_tmp/tecremix_loader.dex", os.path.join(work, f"classes{next_idx}.dex"))
     repack_with_metainfo(work, stock_settings, apk_out)

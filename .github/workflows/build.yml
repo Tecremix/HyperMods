@@ -158,8 +158,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fSL -o baksmali.jar "https://github.comgoogle/smali/releases/download/v3.0.8/baksmali-3.0.8-fat.jar"
-          curl -fSL -o smali.jar "https://github.comgoogle/smali/releases/download/v3.0.8/smali-3.0.8-fat.jar"
+          curl -fSL -o baksmali.jar "https://github.com/smali/releases/download/v3.0.8/baksmali-3.0.8-fat.jar"
+          curl -fSL -o smali.jar "https://github.com/smali/releases/download/v3.0.8/smali-3.0.8-fat.jar"
           mkdir -p sys_patch/out
           gh release download untagged-0aba1514ec4801a2d5cd -D sys_patch
           python3 - << 'PY'

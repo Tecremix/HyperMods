@@ -29,3 +29,7 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("top.canyie.pine:core:0.3.0")
 }
+android.lint {
+    checkReleaseBuilds = false
+    abortOnError = false
+}

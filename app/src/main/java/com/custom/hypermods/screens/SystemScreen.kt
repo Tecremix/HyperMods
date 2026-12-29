@@ -1,6 +1,7 @@
 package com.custom.hypermods.screens
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,16 +37,12 @@ fun SystemScreen(onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = "Система и интерфейс",
-                scrollBehavior = scrollBehavior
-            )
         }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding()),
-            scrollBehavior = scrollBehavior
-        ) {
+                .padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)
             item {
                 SmallTitle(text = "Анимации и экран")
                 Card(modifier = Modifier.padding(horizontal = 12.dp)) {

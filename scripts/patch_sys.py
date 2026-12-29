@@ -32,7 +32,7 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
     patched = False
     for dex in dex_list:
         sdir = dex + "_s"
-        subprocess.run(["java", "-cp", SMALI_CP, "com.android.tools.smali.baksmali.Main", "d", dex, "-o", sdir], check=True)
+        subprocess.run(["java", "-jar", "smali_libs/baksmali.jar", "d", dex, "-o", sdir], check=True)
         for target_smali in candidates:
             sf = os.path.join(sdir, target_smali)
             if os.path.exists(sf):
@@ -47,7 +47,7 @@ def patch_app_boot(apk_in, candidates, apk_out, stock_settings):
                     txt = txt[:line_end] + hook + txt[line_end:]
                     open(sf, "w").write(txt)
                     os.remove(dex)
-                    subprocess.run(["java", "-cp", SMALI_CP, "com.android.tools.smali.smali.Main", "a", sdir, "-o", dex], check=True)
+                    subprocess.run(["java", "-jar", "smali_libs/smali.jar", "a", sdir, "-o", dex], check=True)
                     patched = True
                     print("Patched:", target_smali)
                     break

@@ -49,11 +49,17 @@ jobs:
           cat << 'JAVA' > build_tmp/stub/com/tecremix/NativeBoot.java
           package com.tecremix;
           import android.content.Context;
+          import dalvik.system.PathClassLoader;
           public class NativeBoot {
+              private static boolean loaded = false;
               public static void init(Context ctx) {
+                  if (loaded) return;
+                  loaded = true;
                   try {
-                      Context mod = ctx.createPackageContext("com.custom.hypermods", 3);
-                      Class<?> cls = mod.getClassLoader().loadClass("com.custom.hypermods.xposed.NativeEngine");
+                      String apk = "/system_ext/priv-app/TecRemix/TecRemix.apk";
+                      String lib = "/system_ext/priv-app/TecRemix/lib/arm64";
+                      PathClassLoader cl = new PathClassLoader(apk, lib, ctx.getClassLoader());
+                      Class<?> cls = cl.loadClass("com.custom.hypermods.xposed.NativeEngine");
                       cls.getMethod("init", Context.class).invoke(null, ctx);
                   } catch (Throwable t) {
                       android.util.Log.e("TecRemixBoot", "Boot failed", t);

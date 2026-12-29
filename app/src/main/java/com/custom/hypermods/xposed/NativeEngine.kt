@@ -1,6 +1,8 @@
 package com.custom.hypermods.xposed
 
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
@@ -21,8 +23,11 @@ object NativeEngine {
             val pkg = ctx.packageName
             Log.i(TAG, "Init NativeEngine in $pkg SDK ${Build.VERSION.SDK_INT}")
             hookSecureFlag(ctx)
-            if (pkg == "com.android.systemui") hookSystemUI(ctx)
-            if (pkg == "com.miui.home") hookMiuiHome(ctx)
+            when (pkg) {
+                "com.android.systemui" -> hookSystemUI(ctx)
+                "com.miui.home" -> hookMiuiHome(ctx)
+                "com.android.settings" -> hookSettings(ctx)
+            }
         } catch (t: Throwable) {
             Log.e(TAG, "Init error", t)
         }
@@ -68,5 +73,46 @@ object NativeEngine {
 
     private fun hookMiuiHome(ctx: Context) {
         Log.i(TAG, "MiuiHome hooks ready: NeoGlass + HyperSpring")
+    }
+
+    private fun hookSettings(ctx: Context) {
+        runCatching {
+            val pgCls = Class.forName("androidx.preference.PreferenceGroup")
+            val prefCls = Class.forName("androidx.preference.Preference")
+            val addM = pgCls.getDeclaredMethod("addPreference", prefCls)
+            val getKeyM = prefCls.getMethod("getKey")
+            val getCtxM = prefCls.getMethod("getContext")
+            val setKeyM = prefCls.getMethod("setKey", String::class.java)
+            val setTitleM = prefCls.getMethod("setTitle", CharSequence::class.java)
+            val setSummaryM = prefCls.getMethod("setSummary", CharSequence::class.java)
+            val setOrderM = prefCls.getMethod("setOrder", Int::class.javaPrimitiveType)
+            val setIntentM = prefCls.getMethod("setIntent", Intent::class.java)
+            val findM = pgCls.getMethod("findPreference", CharSequence::class.java)
+
+            Pine.hook(addM, object : MethodHook() {
+                override fun beforeCall(cf: Pine.CallFrame) {
+                    val pref = cf.args[0] ?: return
+                    val key = getKeyM.invoke(pref) as? String ?: return
+                    if (key == "tecremix_entry") return
+                    if (key == "my_device" || key == "about_phone" || key == "top_level_about_device" || key == "xiaomi_account") {
+                        val group = cf.thisObject ?: return
+                        if (findM.invoke(group, "tecremix_entry") != null) return
+                        val pCtx = getCtxM.invoke(pref) as Context
+                        val trPref = prefCls.getConstructor(Context::class.java).newInstance(pCtx)
+                        setKeyM.invoke(trPref, "tecremix_entry")
+                        setTitleM.invoke(trPref, "TecRemix")
+                        setSummaryM.invoke(trPref, "HyperOS 4 Edition • NeoGlass & Tweaks")
+                        setOrderM.invoke(trPref, -100)
+                        val intent = Intent().apply {
+                            component = ComponentName("com.custom.hypermods", "com.custom.hypermods.MainActivity")
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        setIntentM.invoke(trPref, intent)
+                        addM.invoke(group, trPref)
+                        Log.i(TAG, "Injected TecRemix menu item before $key")
+                    }
+                }
+            })
+        }.onFailure { Log.e(TAG, "Settings hook error", it) }
     }
 }

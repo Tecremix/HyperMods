@@ -158,11 +158,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fSL -o baksmali.jar "https://repo1.maven.org/maven2/com/android/tools/smali/smali-baksmali/3.0.8/smali-baksmali-3.0.8-fat.jar"
-          curl -fSL -o smali.jar "https://repo1.maven.org/maven2/com/android/tools/smali/smali/3.0.8/smali-3.0.8-fat.jar"
+          ./gradlew copySmaliJars --no-daemon
           mkdir -p sys_patch/out
           gh release download untagged-0aba1514ec4801a2d5cd -D sys_patch
-          ls -lh sys_patch/*.apk
           python3 scripts/patch_sys.py
 
       - name: Upload Patched System APKs

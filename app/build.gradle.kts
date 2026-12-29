@@ -45,3 +45,13 @@ dependencies {
     implementation("androidx.compose.animation:animation")
     implementation("top.yukonga.miuix.kmp:miuix:0.3.4")
 }
+
+val smaliTool by configurations.creating
+dependencies {
+    smaliTool("com.android.tools.smali:smali:3.0.8")
+    smaliTool("com.android.tools.smali:smali-baksmali:3.0.8")
+}
+tasks.register<Copy>("copySmaliJars") {
+    from(smaliTool)
+    into(layout.buildDirectory.dir("smali"))
+}

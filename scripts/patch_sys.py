@@ -1,6 +1,7 @@
 import os, zipfile, subprocess, shutil, glob
 
 build_tools = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*")))[-1]
+cp = "app/build/smali/*"
 
 def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
     work = apk_in + "_w"
@@ -11,7 +12,7 @@ def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
     patched = False
     for dex in sorted(glob.glob(os.path.join(work, "classes*.dex"))):
         sdir = dex + "_smali"
-        subprocess.run(["java", "-jar", "baksmali.jar", "d", dex, "-o", sdir], check=True)
+        subprocess.run(["java", "-cp", cp, "com.android.tools.smali.baksmali.Main", "d", dex, "-o", sdir], check=True)
         sf = os.path.join(sdir, target_smali)
         if os.path.exists(sf):
             txt = open(sf).read()
@@ -26,7 +27,7 @@ def patch_apk(apk_in, target_smali, next_dex_num, apk_out):
                 txt = txt[:line_end] + hook + txt[line_end:]
                 open(sf, "w").write(txt)
                 os.remove(dex)
-                subprocess.run(["java", "-jar", "smali.jar", "a", sdir, "-o", dex], check=True)
+                subprocess.run(["java", "-cp", cp, "com.android.tools.smali.smali.Main", "a", sdir, "-o", dex], check=True)
                 patched = True
                 print("Patched:", sf)
         shutil.rmtree(sdir)

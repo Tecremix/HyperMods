@@ -1,0 +1,37 @@
+=== ПРОЕКТ: TECREMIX CUSTOMIZER (HyperOS 3 / AOSP-кастомизация) ===
+
+1. ОКРУЖЕНИЕ И ПУТИ
+- Репозиторий (Kotlin + Jetpack Compose + Miuix 0.3.4, compileSdk 36): /data/data/com.termux/files/home/HyperMods
+- Рабочая папка: /data/data/com.termux/files/home/HyperMods/work
+- Оригиналы APK/JAR: /data/data/com.termux/files/home/HyperMods/work/sys_orig
+- Декомпил ROM: /data/data/com.termux/files/home/HyperMods/work/sys_src
+- Логи и дампы: /data/data/com.termux/files/home/HyperMods/11
+- Модуль KernelSU Next + Hybrid Mount: /data/adb/modules/tecremix_customizer
+- Установленные APK в модуле:
+  * /data/adb/modules/tecremix_customizer/system_ext/priv-app/Tecremix/Tecremix.apk (UID 1000, SELinux system_ext_mac_permissions.xml)
+  * /data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/Settings.apk (пункт входа в Настройках уже работает)
+
+2. ЧТО УЖЕ ГОТОВО И РАБОТАЕТ
+- В прошивке уже пропатчены 3 JAR на отключение проверки подписей (собрано на GitHub).
+- Системные APK при необходимости подписываются переносом оригинальной папки META-INF.
+- В прошивке уже стоят готовые моды порта:
+  * Шторка (MiuiSystemUI) уже с модом iOS-стиля и размытия — дизайн шторки не трогаем.
+  * Лаунчер (MiuiHome, Modded by KashiMV, пакеты com/kx/home и com/mods/center) уже полностью прокачан (анимации, сетка, дабл-тап, размытие, стеки виджетов, Icon Packs).
+- Скелет приложения Tecremix (com.custom.hypermods) собран на GitHub Actions, вшит в Settings.apk и работает с системным доступом UID 1000.
+- Реализованы экраны на Miuix Compose:
+  * MainActivity.kt (главное меню + перезапуск SystemUI и MiuiHome)
+  * PrefsHelper.kt (работа с Settings.System/Global/Secure, автопоиск установленных Icon Packs, переключение RRO-оверлеев)
+  * ThemesIconsScreen.kt (выбор Icon Pack, RRO-стили Wi-Fi и сети, форма иконок, прозрачность меню и стекло)
+  * StatusBarScreen.kt (часы, секунды, формат и позиция даты, Battery Bar, трафик, дабл-тап для сна, Blacklist значков)
+  * QuickSettingsScreen.kt и SystemScreen.kt
+
+3. ГЛАВНАЯ ЦЕЛЬ И ВЕКТОР РАБОТЫ (КАК ПРИ СБОРКЕ ЯДРА — ВСЁ НА GITHUB ACTIONS)
+- НЕ ковыряем smali вручную в Termux! Всю компиляцию делаем на GitHub Actions из чистого кода/ресурсов.
+- Нужно довести кастомизацию до уровня AlphaDroid / SparkOS:
+  1) Забрать готовые модули/хуки из открытых реп под HyperOS 3 (ReChronoLab/HyperCeiler, ukmumair007/IconsCustomizer, LittleTurtle2333/WooBoxForHyperOS) в наш репозиторий HyperMods.
+  2) Добавить в GitHub Actions (.github/workflows/build.yml) автосборку пакета RRO-оверлеев (иконки Wi-Fi, сети, батареи, полупрозрачные меню/настройки Glass UI, формы иконок) через aapt2.
+  3) Подключить готовые Xposed/LSPosed-хуки (из HyperCeiler / IconsCustomizer) для часов/секунд/даты в статус-баре, смены любых иконок и прозрачности системных окон без ручного патчинга MiuiSystemUI.apk.
+
+4. ПРАВИЛА ОБЩЕНИЯ В ЧАТЕ
+- Никаких гигантских выводов в терминал/чат (всё тяжёлое писать в файлы в папку 11/).
+- Код и команды давать компактными блоками, чтобы не рвались при копировании.

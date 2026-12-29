@@ -1,0 +1,23 @@
+=== PROJECT: HyperMods / TecRemix (HyperOS 3, SDK 36, cepheus) ===
+GOAL: 100% native customization WITHOUT LSPosed (Pine NativeEngine + RRO overlays + KernelSU Next module).
+CHAT_RULE: Keep terminal output strictly under 15-20 lines to prevent mobile browser crash; save full logs to ~/HyperMods/11/ and /sdcard/11/.
+
+=== PATHS & REPO ===
+- Local repo: ~/HyperMods (remote: https://github.com, branch: main)
+- KSU module: /data/adb/modules/tecremix_customizer
+  - App APK: /data/adb/modules/tecremix_customizer/system/system_ext/priv-app/Tecremix/Tecremix.apk (pkg: com.custom.hypermods, UID 1000, signed with META-INF from work/Settings_metainfo.apk)
+  - Patched SystemUI: /data/adb/modules/tecremix_customizer/system/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk (41M, 5 dex, classes5.dex = tecremix_loader.dex, SystemUIApplication.onCreate() calls NativeBoot.init)
+  - Patched MiuiHome: /data/adb/modules/tecremix_customizer/system/product/priv-app/MiuiHome/MiuiHome.apk (25M, 4 dex, classes4.dex = tecremix_loader.dex, MainApplication.onCreate() calls NativeBoot.init)
+  - RRO overlays: /data/adb/modules/tecremix_customizer/system/product/overlay/*.apk (and product/overlay/*.apk)
+- GitHub release with stock base APKs: tag `sys-base` (MiuiSystemUI.apk & MiuiHome.apk)
+- User already patched services.jar, miui-services.jar, framework.jar in GitHub (signature checks disabled).
+
+=== WHAT IS DONE ===
+1. Tecremix.apk (com.custom.hypermods) runs natively as system_ext priv-app (UID 1000); PrefsHelper.kt writes directly to Settings.System / Global / Secure.
+2. All 10 RRO overlays built with minSdk 34 / targetSdk 36, signed with work/Settings_metainfo.apk META-INF, installed via `pm install -r` and registered in `cmd overlay list`.
+3. CI pipeline (`.github/workflows/build.yml` + `scripts/patch_sys.py` + Gradle `copySmaliJars`) successfully patched MiuiSystemUI.apk and MiuiHome.apk in build #30.
+4. Both patched APKs moved to `system/system_ext/priv-app/MiuiSystemUI/` and `system/product/priv-app/MiuiHome/` inside the KSU module for proper mounting.
+
+=== CURRENT STEP (NEXT ACTION) ===
+- Reboot (`su -c reboot`) so KernelSU Next mounts the patched `MiuiSystemUI.apk` and `MiuiHome.apk` from `system/...`.
+- After reboot, verify mount & native hook logs (`mount | grep -E 'MiuiSystemUI|MiuiHome'` and `logcat -d | grep -iE 'TecRemixBoot|NativeEngine|Pine' | tail -n 20`) and check clock/seconds, date, battery, and Super Island tweaks in TecRemix app.

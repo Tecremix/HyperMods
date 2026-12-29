@@ -1,0 +1,21 @@
+/data/adb/modules/tecremix_customizer
+/data/adb/modules/tecremix_customizer/module.prop
+/data/adb/modules/tecremix_customizer/system_ext
+/data/adb/modules/tecremix_customizer/system_ext/priv-app
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Tecremix
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Tecremix/Tecremix.apk
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/oat
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/oat/arm64
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/Settings.apk
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/MiuiSystemUI
+/data/adb/modules/tecremix_customizer/system_ext/etc
+/data/adb/modules/tecremix_customizer/system_ext/etc/permissions
+/data/adb/modules/tecremix_customizer/system_ext/etc/permissions/privapp-permissions-tecremix.xml
+/data/adb/modules/tecremix_customizer/system_ext/etc/selinux
+/data/adb/modules/tecremix_customizer/system_ext/etc/selinux/system_ext_mac_permissions.xml
+total 9
+drwxr-xr-x 3 root root 3452 2026-12-29 13:58 .
+drwxrwxrwx 7 root root 3452 1970-01-18 19:36 ..
+-rw-r--r-- 1 root root  240 2026-12-29 13:50 module.prop
+drwxr-xr-x 4 root root 3452 2026-12-29 13:50 system_ext

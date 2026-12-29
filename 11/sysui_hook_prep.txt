@@ -1,0 +1,11 @@
+total 0
+/data/local/tmp/fw_patch/fw_dec/apktool.yml
+/data/user/0/com.termux/cache/apt/archives/apktool_3.0.3-1_all.deb
+/data/user/0/com.termux/cache/apt/archives/apktool_3.0.3_aarch64.deb
+/data/user/0/com.termux/files/home/.local/share/apktool
+/data/user/0/com.termux/files/home/FrameworkPatcher/tools/apktool.jar
+/data/user/0/com.termux/files/usr/share/doc/apktool
+/data/user/0/com.termux/files/usr/share/java/apktool.jar
+/data/user/0/com.termux/files/usr/share/apktool
+/data/user/0/com.termux/files/usr/share/apktool/apktool.jar
+/data/user/0/com.termux/files/usr/bin/apktool

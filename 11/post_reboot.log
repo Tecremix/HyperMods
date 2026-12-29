@@ -1,0 +1,51 @@
+=== OVERLAYS ===
+NO_OVERLAYS
+=== PACKAGE ===
+NO_PKG
+=== LOGCAT TECREMIX/PINE ===
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(Unknown Source:9)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(Unknown Source:406)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String java.lang.String.trim()' on a null object reference
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.BatteryCollector.getBatteryDesignCapacity(BatteryCollector.java:732)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.BatteryCollector.<init>(BatteryCollector.java:114)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.createCollector(CollectorFactory.java:38)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.lambda$createAllEnabledCollectors$0(CollectorFactory.java:77)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory$$ExternalSyntheticLambda1.apply(D8$$SyntheticClass:0)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.lambda$createAllEnabledCollectors$1(CollectorFactory.java:76)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:209)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1725)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:513)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:503)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:236)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:705)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.createAllEnabledCollectors(CollectorFactory.java:78)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.PIApplication.initializeComponents(PIApplication.java:72)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at com.miui.powerinsight.PIApplication.onCreate(PIApplication.java:37)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at android.app.Instrumentation.callApplicationOnCreate(Unknown Source:4)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(Unknown Source:1246)
+12-29 18:56:54.799  8712  8712 E AndroidRuntime: 	... 9 more
+=== OVERLAY SCAN LOG ===
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/ModuleMetadataGoogleOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/ModuleMetadataGoogleOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/FrameworksResCommon.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/FrameworksResCommon.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/AndroidOverlayBattery.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/AndroidOverlayBattery.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/AospFrameworkResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/AospFrameworkResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/DevicesAndroidOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/DevicesAndroidOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/AospFrameworkTelephonyResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/AospFrameworkTelephonyResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/MiuiFrameworkResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/MiuiFrameworkResOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     debugName=/product/overlay/GestureLineOverlay.apk
+12-29 18:58:38.357 12146 12146 W MiResource: Dump     assetPath=/product/overlay/GestureLineOverlay.apk
+12-29 18:58:40.062  2601  3205 D SmartWindowScenario: ENTER_FLOAT_WINDOW type:APPLICATION_OVERLAY uid:10205 pid:8792 processName:com.lbe.security.miui pkgName:com.lbe.security.miui refCount:1
+12-29 18:58:43.414  2601  3205 D SmartWindowScenario: EXIT_FLOAT_WINDOW type:APPLICATION_OVERLAY uid:10205 pid:8792 processName:com.lbe.security.miui pkgName:com.lbe.security.miui refCount:0

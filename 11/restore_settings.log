@@ -1,0 +1,12 @@
+/data/adb/modules/tecremix_customizer/system/system_ext/priv-app/Settings:
+total 144652
+drwxr-xr-x 4 root everybody      3452 2026-12-29 20:43 .
+drwxr-xr-x 5 root root           3452 2026-12-29 20:43 ..
+-rw-r--r-- 1 root everybody 147962826 2026-12-29 20:27 Settings.apk
+drwxr-xr-x 3 root root           3452 2026-12-29 20:43 lib
+drwxr-xr-x 3 root everybody      3452 2026-12-29 20:27 oat
+
+/data/adb/modules/tecremix_customizer/system/system_ext/priv-app/Settings/lib/arm64:
+total 6
+drwxr-xr-x 2 root root 3452 2026-12-29 20:43 .
+drwxr-xr-x 3 root root 3452 2026-12-29 20:43 ..

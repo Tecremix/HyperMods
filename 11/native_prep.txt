@@ -1,0 +1,5 @@
+=== OVERLAYS ===
+No tecremix overlays
+=== APK PATHS ===
+package:/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk
+package:/product/priv-app/MiuiHome/MiuiHome.apk

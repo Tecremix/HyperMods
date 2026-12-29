@@ -1,0 +1,10 @@
+=== LIBS ===
+total 28
+drwxr-xr-x 2 root root 170 2009-01-01 03:00 .
+drwxr-xr-x 3 root root  44 2009-01-01 03:00 ..
+lrw-r--r-- 1 root root  35 2009-01-01 03:00 libMiMainColor.so -> /system_ext/lib64/libMiMainColor.so
+lrw-r--r-- 1 root root  34 2009-01-01 03:00 libfastplayer.so -> /system_ext/lib64/libfastplayer.so
+lrw-r--r-- 1 root root  37 2009-01-01 03:00 libffavc.hyperos.so -> /system_ext/lib64/libffavc.hyperos.so
+lrw-r--r-- 1 root root  32 2009-01-01 03:00 libmiffmpeg.so -> /system_ext/lib64/libmiffmpeg.so
+lrw-r--r-- 1 root root  35 2009-01-01 03:00 libpag.hyperos.so -> /system_ext/lib64/libpag.hyperos.so
+=== LIVE SYSTEMUI START ===

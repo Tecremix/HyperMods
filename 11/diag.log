@@ -1,0 +1,22 @@
+=== MOUNT ===
+NOT MOUNTED
+=== MODULE ===
+total 15
+drwxr-xr-x 5 root root 3452 2026-12-29 20:18 .
+drwxrwxrwx 7 root root 3452 1970-01-18 19:36 ..
+-rw-r--r-- 1 root root  240 2026-12-29 13:50 module.prop
+drwxr-xr-x 4 root root 3452 2026-12-29 20:10 product
+drwxr-xr-x 4 root root 3452 2026-12-29 20:18 system
+drwxr-xr-x 4 root root 3452 2026-12-29 18:02 system_ext
+=== PATH ===
+cmd: Failure calling service package: Failed transaction (2147483646)
+cmd: Failure calling service package: Failed transaction (2147483646)
+=== LOGS ===
+12-29 20:22:35.418  7204  8122 D PermissionUtil: userChangedPermission packageNamecom.tecremix.overlay.signal.kai permId5permissionFlags: 0
+12-29 20:22:35.418  7204  8122 D PermissionUtil: userChangedPermission packageNamecom.tecremix.overlay.signal.kai permId5permissionFlags: 0
+12-29 20:22:35.418  7204  8122 D PermissionUtil: userChangedPermission packageNamecom.tecremix.overlay.signal.kai permId12permissionFlags: 0
+12-29 20:22:35.419  7204  8122 D PermissionUtil: userChangedPermission packageNamecom.tecremix.overlay.signal.kai permId17permissionFlags: 0
+12-29 20:22:35.419  7204  8122 D PermissionUtil: userChangedPermission packageNamecom.tecremix.overlay.signal.kai permId46permissionFlags: 0
+12-29 20:22:35.420  7204  8122 D AppOpsAdapter: applyAppPermissionOpConfig1 packageNamecom.tecremix.overlay.signal.kai , userId 0
+12-29 20:22:35.420  7204  7538 I AppOpsAdapter: info == null: com.tecremix.overlay.signal.kai
+12-29 20:22:35.420  7204  8122 E PackageUtil: getPackageInfoAsUser failed com.tecremix.overlay.signal.kai , 999

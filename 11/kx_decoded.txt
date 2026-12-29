@@ -1,0 +1,11 @@
+FILE: /classes3/com/mods/center/SergSettingsHelper.smali
+  [xor 0x75a] ej`vkm`*ett*EttChkfehwvy~z
+FILE: /classes3/com/kx/home/Kx$2.smali
+FILE: /classes3/com/kx/home/Kx.smali
+  [xor 0x75a] ATCWTREnW^]UTCnVCXULL9
+FILE: /classes3/com/miui/home/folder/KxFolderGrid.smali
+  [xor 0x75a] pcD}tw~ih
+FILE: /classes3/com/miui/home/launcher/KxCell.smali
+FILE: /classes3/com/miui/home/launcher/KxPageDots.smali
+  [xor 0x75a] H[|GLWP|AD
+FILE: /classes3/com/kx/home/CachedSettings.smali

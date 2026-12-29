@@ -1,0 +1,15 @@
+Downloading run: 52555044884
+=== ARTIFACT FILES ===
+11/artifacts/HyperMods-unsigned-release/app-release-unsigned.apk
+11/artifacts/Tecremix-RRO-Overlays/tecremix-rro-overlays-signed.zip
+=== MOUNT CHECK ===
+/dev/block/dm-2 on /product type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+KSU on /product/overlay type overlay (ro,seclabel,relatime,lowerdir=/mnt/WVduUCIG5ltj2piTt5TqfQz5wUGz/lLdNGNZFaUMV3SCZtbrHwLoC/tecremix_customizer/product/overlay:/product/overlay)
+/dev/block/dm-4 on /system_ext type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+KSU on /system_ext/etc type overlay (ro,seclabel,relatime,lowerdir=/mnt/WVduUCIG5ltj2piTt5TqfQz5wUGz/lLdNGNZFaUMV3SCZtbrHwLoC/tecremix_customizer/system_ext/etc:/system_ext/etc)
+KSU on /system_ext/priv-app type overlay (ro,seclabel,relatime,lowerdir=/mnt/WVduUCIG5ltj2piTt5TqfQz5wUGz/lLdNGNZFaUMV3SCZtbrHwLoC/tecremix_customizer/system_ext/priv-app:/system_ext/priv-app)
+total 35867
+drwxr-xr-x.  1 root root     1024 Jan 19  1970 .
+drwxr-xr-x. 15 root root      272 Jan  1  2009 ..
+-rw-r--r--.  1 root root    12779 Jan  1  2009 AndroidOverlayBattery.apk
+-rw-r--r--.  1 root root     8542 Jan  1  2009 AospBluetoothResOverlay.apk

@@ -1,0 +1,980 @@
+=== GRADLE ===
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "HyperMods"
+include(":app")
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "com.custom.hypermods"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.custom.hypermods"
+        minSdk = 34
+        targetSdk = 36
+        versionCode = 2
+        versionName = "2.0-TecRemix"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-compose:1.10.0")
+    implementation(platform("androidx.compose:compose-bom:2025.01.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.animation:animation")
+    implementation("top.yukonga.miuix.kmp:miuix:0.3.4")
+}
+=== MANIFEST ===
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:sharedUserId="android.uid.system">
+
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Tecremix"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+                <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="TecRemix HOS 4 Suite" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="com.custom.hypermods.SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+=== CODE ===
+==> app/src/main/java/com/custom/hypermods/MainActivity.kt <==
+package com.custom.hypermods
+
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.os.Process
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.custom.hypermods.screens.*
+import top.yukonga.miuix.kmp.basic.*
+import top.yukonga.miuix.kmp.extra.SuperArrow
+import top.yukonga.miuix.kmp.extra.SuperSwitch
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.darkColorScheme
+import top.yukonga.miuix.kmp.theme.lightColorScheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val darkTheme = isSystemInDarkTheme()
+            MiuixTheme(colors = if (darkTheme) darkColorScheme() else lightColorScheme()) {
+                var tab by remember { mutableIntStateOf(0) }
+                Box(modifier = Modifier.fillMaxSize()) {
+                    when (tab) {
+                        1 -> ThemesIconsScreen(onBack = { tab = 0 })
+                        2 -> StatusBarScreen(onBack = { tab = 0 })
+                        3 -> SystemScreen(onBack = { tab = 0 })
+                        else -> TecremixHomeScreen(onSelectTab = { tab = it })
+                    }
+                    // Плавающий нижний док-бар в стиле NeoGlass
+                    val tabs = listOf("Главная", "Стекло", "Остров", "Система")
+                    Row(
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 16.dp)
+                            .clip(CircleShape).background(MiuixTheme.colorScheme.surface.copy(alpha = 0.94f))
+                            .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape).padding(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        tabs.forEachIndexed { idx, title ->
+                            val selected = tab == idx
+                            Box(
+                                modifier = Modifier.clip(CircleShape)
+                                    .background(if (selected) MiuixTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
+                                    .clickable { tab = idx }.padding(horizontal = 16.dp, vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = title, fontSize = 13.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TecremixHomeScreen(onSelectTab: (Int) -> Unit) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+    val isSystemUid = Process.myUid() == 1000
+    val isXposed = PrefsHelper.isXposedActive()
+    var superIsland by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "hos4_super_island", 1) == 1) }
+
+    Scaffold(topBar = { TopAppBar(title = "TecRemix HOS 4", scrollBehavior = scrollBehavior) }) { paddingValues ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+                Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                    Row(modifier = Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(Brush.linearGradient(listOf(Color(0xFF00C6FF), Color(0xFF0072FF)))), contentAlignment = Alignment.Center) {
+                            Text("H4", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        }
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column {
+                            Text(text = "TecRemix HyperOS 4 Edition", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MiuixTheme.colorScheme.onSurface)
+                            Text(text = "Liquid Glass • Super Island • Turbo OS", fontSize = 12.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = when {
+                                    isXposed && isSystemUid -> "● Активен (Xposed + UID 1000)"
+                                    isSystemUid -> "● UID 1000 активен • Включите в LSPosed"
+                                    else -> "○ Ожидание активации"
+                                },
+                                fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                                color = if (isXposed || isSystemUid) MiuixTheme.colorScheme.primary else Color(0xFFE57373)
+                            )
+                        }
+                    }
+                }
+
+                SmallTitle(text = "Super Island (Динамический остров HOS 4)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Super Island вокруг камеры", summary = "Живая капсула зарядки, звука и уведомлений поверх статус-бара", checked = superIsland, onCheckedChange = {
+                        superIsland = it
+                        PrefsHelper.putSystemInt(context, "hos4_super_island", if (it) 1 else 0)
+                    })
+                    SuperArrow(title = "Проверить анимацию Super Island", summary = "Запустить тестовую капсулу HOS 4 прямо сейчас", onClick = {
+                        context.sendBroadcast(Intent("com.tecremix.ISLAND_TEST"))
+                    })
+                }
+
+                SmallTitle(text = "Разделы кастомизации")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Liquid Glass (Стекло HOS 4 и иконки)", summary = "Материалы стекла, размытие лаунчера, Kai / Victor / Sam / iOS", onClick = { onSelectTab(1) })
+                    SuperArrow(title = "Статус-бар и Battery Bar", summary = "Часы, секунды, дата, полоса заряда и скрытие значков", onClick = { onSelectTab(2) })
+                    SuperArrow(title = "Система, 120 Гц и свобода", summary = "Принудительные 120 Гц, снятие FLAG_SECURE, CIT", onClick = { onSelectTab(3) })
+                }
+
+                SmallTitle(text = "Меню перезагрузки и устройство (${Build.MODEL})")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Перезапустить SystemUI", summary = "Обновить остров, статус-бар и стекло", onClick = { PrefsHelper.runShell("killall com.android.systemui", context) })
+                    SuperArrow(title = "Перезапустить рабочий стол", summary = "Обновить лаунчер MiuiHome", onClick = { PrefsHelper.runShell("killall com.miui.home", context) })
+                    SuperArrow(title = "Перезагрузка в Recovery", summary = "Быстрый вход в TWRP / OrangeFox", onClick = { PrefsHelper.runShell("reboot recovery", context) })
+                    SuperArrow(title = "Перезагрузка в Fastboot", summary = "Режим загрузчика", onClick = { PrefsHelper.runShell("reboot bootloader", context) })
+                }
+                Spacer(modifier = Modifier.height(86.dp))
+            }
+        }
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/PrefsHelper.kt <==
+package com.custom.hypermods
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
+import android.provider.Settings
+import android.widget.Toast
+
+data class IconPackInfo(val packageName: String, val label: String, val icon: Drawable)
+
+object PrefsHelper {
+    fun isXposedActive(): Boolean = false
+
+    fun getSystemInt(c: Context, k: String, d: Int): Int = try { Settings.System.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putSystemInt(c: Context, k: String, v: Int) { try { Settings.System.putInt(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getSystemString(c: Context, k: String, d: String): String = try { Settings.System.getString(c.contentResolver, k) ?: d } catch (_: Exception) { d }
+    fun putSystemString(c: Context, k: String, v: String) { try { Settings.System.putString(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getGlobalInt(c: Context, k: String, d: Int): Int = try { Settings.Global.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putGlobalInt(c: Context, k: String, v: Int) { try { Settings.Global.putInt(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getSystemFloat(c: Context, k: String, d: Float): Float = try { Settings.System.getFloat(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putSystemFloat(c: Context, k: String, v: Float) { try { Settings.System.putFloat(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getGlobalFloat(c: Context, k: String, d: Float): Float = try { Settings.Global.getFloat(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putGlobalFloat(c: Context, k: String, v: Float) { try { Settings.Global.putFloat(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getSecureInt(c: Context, k: String, d: Int): Int = try { Settings.Secure.getInt(c.contentResolver, k, d) } catch (_: Exception) { d }
+    fun putSecureInt(c: Context, k: String, v: Int) { try { Settings.Secure.putInt(c.contentResolver, k, v) } catch (_: Exception) {} }
+    fun getSecureString(c: Context, k: String, d: String): String = try { Settings.Secure.getString(c.contentResolver, k) ?: d } catch (_: Exception) { d }
+    fun putSecureString(c: Context, k: String, v: String) { try { Settings.Secure.putString(c.contentResolver, k, v) } catch (_: Exception) {} }
+
+    fun runShell(cmd: String, c: Context? = null, silent: Boolean = false) {
+        try {
+            Runtime.getRuntime().exec(arrayOf("sh", "-c", cmd))
+            if (!silent && c != null) Toast.makeText(c, "Выполнено", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            if (!silent && c != null) Toast.makeText(c, "Ошибка: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun openComponent(c: Context, pkg: String, cls: String) {
+        try {
+            c.startActivity(Intent().apply {
+                component = ComponentName(pkg, cls)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            })
+        } catch (_: Exception) {
+            Toast.makeText(c, "Компонент не найден в прошивке", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun getInstalledIconPacks(c: Context): List<IconPackInfo> {
+        val pm = c.packageManager
+        val themes = listOf("org.adw.launcher.THEMES", "com.gau.go.launcherex.theme", "com.novalauncher.THEME", "com.teslacoilsw.launcher.THEME", "com.anddoes.launcher.THEME")
+        val found = LinkedHashMap<String, IconPackInfo>()
+        for (action in themes) {
+            val list = pm.queryIntentActivities(Intent(action), PackageManager.GET_META_DATA)
+            for (ri in list) {
+                val pkg = ri.activityInfo.packageName
+                if (!found.containsKey(pkg)) found[pkg] = IconPackInfo(pkg, ri.loadLabel(pm).toString(), ri.loadIcon(pm))
+            }
+        }
+        return found.values.sortedBy { it.label }
+    }
+
+    fun switchOverlayGroup(allOverlays: List<String>, activeOverlay: String?) {
+        val sb = StringBuilder()
+        for (ov in allOverlays) if (ov != activeOverlay) sb.append("cmd overlay disable ").append(ov).append("; ")
+        if (!activeOverlay.isNullOrEmpty()) sb.append("cmd overlay enable --user 0 ").append(activeOverlay).append("; ")
+        runShell(sb.toString(), silent = true)
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt <==
+package com.custom.hypermods.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.custom.hypermods.PrefsHelper
+import top.yukonga.miuix.kmp.basic.*
+import top.yukonga.miuix.kmp.extra.*
+
+@Composable
+fun StatusBarScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+
+    var clockSeconds by remember { mutableStateOf(PrefsHelper.getSecureInt(context, "clock_seconds", 0) == 1) }
+    val clockPosItems = listOf("Слева (стандарт)", "По центру", "Справа", "Скрыть часы")
+    var clockPos by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_clock_position", 0)) }
+    val dateShowItems = listOf("Скрыть дату", "Короткая (29.12)", "День недели (Вт, 29 дек)", "Полная (29 дек. 2026)")
+    var dateStyle by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_clock_date_style", 0)) }
+    val datePosItems = listOf("Слева от часов", "Справа от часов")
+    var datePos by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_clock_date_position", 0)) }
+    val batteryItems = listOf("Стандартный значок", "Круг (AOSP Circle)", "Пунктирный круг", "Только текст (%)", "Скрыть значок")
+    var batteryStyle by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_battery_style", 0)) }
+    val batteryBarItems = listOf("Выключен", "Сверху статус-бара", "Снизу статус-бара")
+    var batteryBar by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_battery_bar", 0)) }
+    var netTraffic by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_net_traffic", 0) == 1) }
+    var dt2sStatusbar by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "double_tap_sleep_gesture", 0) == 1) }
+
+    var blacklist by remember { mutableStateOf(PrefsHelper.getSecureString(context, "icon_blacklist", "")) }
+    fun isHidden(tag: String) = blacklist.split(",").contains(tag)
+    fun toggleTag(tag: String, hide: Boolean) {
+        val set = blacklist.split(",").filter { it.isNotBlank() }.toMutableSet()
+        if (hide) set.add(tag) else set.remove(tag)
+        blacklist = set.joinToString(",")
+        PrefsHelper.putSecureString(context, "icon_blacklist", blacklist)
+    }
+
+    Scaffold(topBar = { TopAppBar(title = "Строка состояния", scrollBehavior = scrollBehavior, navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.padding(start = 12.dp)) { Text("←") } }) }) { paddingValues ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            item {
+                SmallTitle(text = "Часы и дата в статус-баре")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Секунды в часах", summary = "Отображать секунды в системном статус-баре", checked = clockSeconds, onCheckedChange = {
+                        clockSeconds = it
+                        PrefsHelper.putSecureInt(context, "clock_seconds", if (it) 1 else 0)
+                    })
+                    SuperDropdown(title = "Расположение часов", items = clockPosItems, selectedIndex = clockPos, onSelectedIndexChange = {
+                        clockPos = it
+                        PrefsHelper.putSystemInt(context, "alpha_clock_position", it)
+                    })
+                    SuperDropdown(title = "Отображение даты рядом с часами", items = dateShowItems, selectedIndex = dateStyle, onSelectedIndexChange = {
+                        dateStyle = it
+                        PrefsHelper.putSystemInt(context, "alpha_clock_date_style", it)
+                    })
+                    if (dateStyle > 0) {
+                        SuperDropdown(title = "Позиция даты", items = datePosItems, selectedIndex = datePos, onSelectedIndexChange = {
+                            datePos = it
+                            PrefsHelper.putSystemInt(context, "alpha_clock_date_position", it)
+                        })
+                    }
+                }
+                SmallTitle(text = "Батарея, трафик и жесты")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperDropdown(title = "Стиль индикатора батареи", items = batteryItems, selectedIndex = batteryStyle, onSelectedIndexChange = {
+                        batteryStyle = it
+                        PrefsHelper.putSystemInt(context, "alpha_battery_style", it)
+                    })
+                    SuperDropdown(title = "Полоса заряда (Battery Bar)", items = batteryBarItems, selectedIndex = batteryBar, onSelectedIndexChange = {
+                        batteryBar = it
+                        PrefsHelper.putSystemInt(context, "alpha_battery_bar", it)
+                    })
+                    SuperSwitch(title = "Сетевой трафик в статус-баре", summary = "Отображение скорости приёма и передачи", checked = netTraffic, onCheckedChange = {
+                        netTraffic = it
+                        PrefsHelper.putSystemInt(context, "alpha_net_traffic", if (it) 1 else 0)
+                        PrefsHelper.putSystemInt(context, "status_bar_show_network_speed", if (it) 1 else 0)
+                    })
+                    SuperSwitch(title = "Двойной тап по статус-бару для сна", summary = "Блокировка экрана двойным нажатием по строке состояния", checked = dt2sStatusbar, onCheckedChange = {
+                        dt2sStatusbar = it
+                        PrefsHelper.putSystemInt(context, "double_tap_sleep_gesture", if (it) 1 else 0)
+                    })
+                }
+                SmallTitle(text = "Системные значки (Blacklist)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    val icons = listOf("volte" to "Скрыть VoLTE / HD", "vowifi" to "Скрыть VoWiFi", "nfc" to "Скрыть NFC", "alarm_clock" to "Скрыть будильник", "bluetooth" to "Скрыть Bluetooth", "wifi" to "Скрыть Wi-Fi", "vpn" to "Скрыть ключ VPN", "headset" to "Скрыть наушники", "mute" to "Скрыть режим «Без звука»")
+                    icons.forEach { (tag, label) ->
+                        var checked by remember { mutableStateOf(isHidden(tag)) }
+                        SuperSwitch(title = label, checked = checked, onCheckedChange = {
+                            checked = it
+                            toggleTag(tag, it)
+                        })
+                    }
+                }
+                SmallTitle(text = "Применение")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Перезапустить SystemUI", summary = "Мгновенно обновить строку состояния и часы", onClick = { PrefsHelper.runShell("killall com.android.systemui", context) })
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+            }
+        }
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/screens/QuickSettingsScreen.kt <==
+package com.custom.hypermods.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.custom.hypermods.PrefsHelper
+import top.yukonga.miuix.kmp.basic.*
+import top.yukonga.miuix.kmp.extra.SuperArrow
+import top.yukonga.miuix.kmp.extra.SuperDropdown
+import top.yukonga.miuix.kmp.extra.SuperSwitch
+
+@Composable
+fun QuickSettingsScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+    var disableBlur by remember { mutableStateOf(PrefsHelper.getGlobalInt(context, "disable_window_blurs", 0) == 1) }
+    var bubblesEnabled by remember { mutableStateOf(PrefsHelper.getSecureInt(context, "notification_bubbles", 1) == 1) }
+    val qsColumns = listOf("4 столбца (стандарт)", "5 столбцов", "6 столбцов")
+    var qsColIndex by remember { mutableIntStateOf((PrefsHelper.getSystemInt(context, "alpha_qs_columns", 4) - 4).coerceIn(0, 2)) }
+    var lockPowerMenu by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_lockscreen_power_menu", 0) == 1) }
+    var torchLongPower by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_torch_long_power", 0) == 1) }
+    var fpWakeUnlock by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_fp_unlock_reboot", 0) == 1) }
+
+    Scaffold(topBar = { TopAppBar(title = "Шторка и блокировка", scrollBehavior = scrollBehavior) }) { paddingValues ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            item {
+                SmallTitle(text = "Центр управления и шторка")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperDropdown(title = "Сетка тайлов в шторке (хук SystemUI)", items = qsColumns, selectedIndex = qsColIndex, onSelectedIndexChange = { qsColIndex = it; PrefsHelper.putSystemInt(context, "alpha_qs_columns", it + 4) })
+                    SuperSwitch(title = "Отключить размытие окон (Blur)", summary = "Системный параметр disable_window_blurs", checked = disableBlur, onCheckedChange = { disableBlur = it; PrefsHelper.putGlobalInt(context, "disable_window_blurs", if (it) 1 else 0) })
+                    SuperSwitch(title = "Всплывающие пузырьки (Bubbles)", summary = "Разрешить чаты в плавающих пузырьках", checked = bubblesEnabled, onCheckedChange = { bubblesEnabled = it; PrefsHelper.putSecureInt(context, "notification_bubbles", if (it) 1 else 0) })
+                    SuperArrow(title = "Журнал уведомлений Android", summary = "Просмотр всех полученных и смахнутых уведомлений", onClick = { PrefsHelper.openComponent(context, "com.android.settings", "com.android.settings.notification.history.NotificationHistoryActivity") })
+                }
+                SmallTitle(text = "Экран блокировки (хуки SystemUI / Services)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Блокировать меню питания на локскрине", summary = "Запрет выключения телефона без разблокировки", checked = lockPowerMenu, onCheckedChange = { lockPowerMenu = it; PrefsHelper.putSystemInt(context, "alpha_lockscreen_power_menu", if (it) 1 else 0) })
+                    SuperSwitch(title = "Фонарик кнопкой питания", summary = "Удержание кнопки питания при выключенном экране", checked = torchLongPower, onCheckedChange = { torchLongPower = it; PrefsHelper.putSystemInt(context, "alpha_torch_long_power", if (it) 1 else 0) })
+                    SuperSwitch(title = "Разблокировка отпечатком после перезагрузки", summary = "Разрешить сканер без первого ввода PIN-кода", checked = fpWakeUnlock, onCheckedChange = { fpWakeUnlock = it; PrefsHelper.putSystemInt(context, "alpha_fp_unlock_reboot", if (it) 1 else 0) })
+                }
+                SmallTitle(text = "Применение")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Перезапустить SystemUI", summary = "Применить изменения шторки и экрана блокировки", onClick = { PrefsHelper.runShell("killall com.android.systemui", context) })
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+            }
+        }
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/screens/SystemScreen.kt <==
+package com.custom.hypermods.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.custom.hypermods.PrefsHelper
+import top.yukonga.miuix.kmp.basic.*
+import top.yukonga.miuix.kmp.extra.SuperArrow
+import top.yukonga.miuix.kmp.extra.SuperDropdown
+import top.yukonga.miuix.kmp.extra.SuperSwitch
+
+@Composable
+fun SystemScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+    var force120Hz by remember { mutableStateOf(PrefsHelper.getSystemFloat(context, "min_refresh_rate", 60f) >= 119f) }
+    var disableSecureFlag by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_disable_secure_flag", 0) == 1) }
+    var extraDim by remember { mutableStateOf(PrefsHelper.getSecureInt(context, "reduce_bright_colors_activated", 0) == 1) }
+    var fastLongPress by remember { mutableStateOf(PrefsHelper.getSecureInt(context, "long_press_timeout", 400) <= 250) }
+    var skipAdbVerify by remember { mutableStateOf(PrefsHelper.getGlobalInt(context, "verifier_verify_adb_installs", 1) == 0) }
+    var volSkipTrack by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_vol_skip_track", 0) == 1) }
+    var homeInfiniteScroll by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_home_infinite_scroll", 0) == 1) }
+    val animOptions = listOf("Отключены (0x)", "0.25x", "0.5x", "0.75x", "Стандарт (1.0x)")
+    val animValues = listOf(0f, 0.25f, 0.5f, 0.75f, 1.0f)
+    var selectedAnimIndex by remember {
+        val current = PrefsHelper.getGlobalFloat(context, "window_animation_scale", 1.0f)
+        val idx = animValues.indexOfFirst { kotlin.math.abs(it - current) < 0.05f }.let { if (it == -1) 4 else it }
+        mutableIntStateOf(idx)
+    }
+
+    Scaffold(topBar = { TopAppBar(title = "Система и Turbo OS", scrollBehavior = scrollBehavior, navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.padding(start = 12.dp)) { Text("←") } }) }) { paddingValues ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            item {
+                SmallTitle(text = "Turbo OS: Экран и свобода")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Принудительные 120 Гц везде", summary = "Фиксирует максимальную герцовку во всех приложениях", checked = force120Hz, onCheckedChange = {
+                        force120Hz = it
+                        val hz = if (it) "120.0" else "60.0"
+                        PrefsHelper.runShell("settings put system min_refresh_rate $hz; settings put system peak_refresh_rate 120.0; settings put system user_refresh_rate 120", context)
+                    })
+                    SuperSwitch(title = "Разрешить скриншоты везде (FLAG_SECURE)", summary = "Снимает запрет на скриншоты и запись экрана в банках и мессенджерах", checked = disableSecureFlag, onCheckedChange = {
+                        disableSecureFlag = it
+                        PrefsHelper.putSystemInt(context, "alpha_disable_secure_flag", if (it) 1 else 0)
+                    })
+                    SuperDropdown(title = "Скорость системных анимаций", items = animOptions, selectedIndex = selectedAnimIndex, onSelectedIndexChange = { idx ->
+                        selectedAnimIndex = idx; val scale = animValues[idx]
+                        PrefsHelper.putGlobalFloat(context, "window_animation_scale", scale)
+                        PrefsHelper.putGlobalFloat(context, "transition_animation_scale", scale)
+                        PrefsHelper.putGlobalFloat(context, "animator_duration_scale", scale)
+                    })
+                    SuperSwitch(title = "Сверхнизкая яркость (Extra Dim)", summary = "Системное затемнение экрана ниже минимума", checked = extraDim, onCheckedChange = { extraDim = it; PrefsHelper.putSecureInt(context, "reduce_bright_colors_activated", if (it) 1 else 0) })
+                    SuperSwitch(title = "Быстрый отклик удержания (250 мс)", summary = "Уменьшает задержку долгого нажатия", checked = fastLongPress, onCheckedChange = { fastLongPress = it; PrefsHelper.putSecureInt(context, "long_press_timeout", if (it) 250 else 400) })
+                }
+                SmallTitle(text = "Кнопки, лаунчер и система")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Переключение треков кнопками громкости", summary = "Удержание громкости при выключенном экране", checked = volSkipTrack, onCheckedChange = { volSkipTrack = it; PrefsHelper.putSystemInt(context, "alpha_vol_skip_track", if (it) 1 else 0) })
+                    SuperSwitch(title = "Бесконечная прокрутка рабочего стола", summary = "Зацикливание рабочих экранов в MiuiHome", checked = homeInfiniteScroll, onCheckedChange = { homeInfiniteScroll = it; PrefsHelper.putSystemInt(context, "alpha_home_infinite_scroll", if (it) 1 else 0) })
+                    SuperSwitch(title = "Отключить проверку ADB-установки", summary = "Установка APK по USB/Wi-Fi без задержек", checked = skipAdbVerify, onCheckedChange = { skipAdbVerify = it; PrefsHelper.putGlobalInt(context, "verifier_verify_adb_installs", if (it) 0 else 1) })
+                    SuperArrow(title = "Перезапустить рабочий стол", summary = "Перезагрузка лаунчера MiuiHome", onClick = { PrefsHelper.runShell("killall com.miui.home", context) })
+                }
+                SmallTitle(text = "Скрытые инженерные меню")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Информация о телефоне (*#*#4636#*#*)", summary = "Выбор типов сетей (NR/LTE) и статистика радиомодуля", onClick = { PrefsHelper.openComponent(context, "com.android.phone", "com.android.phone.settings.RadioInfo") })
+                    SuperArrow(title = "Инженерное меню Xiaomi (CIT)", summary = "Аппаратные тесты датчиков и компонентов", onClick = { PrefsHelper.openComponent(context, "com.miui.cit", "com.miui.cit.CitLauncherActivity") })
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+            }
+        }
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/screens/ThemesIconsScreen.kt <==
+package com.custom.hypermods.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
+import com.custom.hypermods.PrefsHelper
+import top.yukonga.miuix.kmp.basic.*
+import top.yukonga.miuix.kmp.extra.*
+
+@Composable
+fun ThemesIconsScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+    val iconPacks = remember { PrefsHelper.getInstalledIconPacks(context) }
+    var activePack by remember { mutableStateOf(PrefsHelper.getSystemString(context, "alpha_icon_pack", "")) }
+
+    var neoLauncher by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "neoglass_launcher_enabled", 0) == 1) }
+    val blurLevels = listOf("Лёгкое (20)", "Стандарт (36)", "Глубокое (60)", "Максимальное (90)")
+    val blurValues = listOf(20, 36, 60, 90)
+    var blurIdx by remember {
+        val cur = PrefsHelper.getSystemInt(context, "neoglass_launcher_blur", 36)
+        mutableIntStateOf(blurValues.indexOfFirst { it >= cur }.let { if (it == -1) 1 else it })
+    }
+
+    val wifiStyles = listOf("HyperOS (стандарт)", "AOSP / Pixel", "Kai (AOSP)", "Victor (AOSP)", "Sam (AOSP)", "iOS / Signal")
+    val wifiOverlays = listOf("", "com.tecremix.overlay.wifi.aosp", "com.tecremix.overlay.wifi.kai", "com.tecremix.overlay.wifi.victor", "com.tecremix.overlay.wifi.sam", "com.tecremix.overlay.wifi.ios")
+    var wifiStyleIdx by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_wifi_icon_style", 0)) }
+
+    val signalStyles = listOf("HyperOS (стандарт)", "AOSP Треугольник", "Kai (AOSP)", "Victor (AOSP)", "iOS Полоски")
+    val signalOverlays = listOf("", "com.tecremix.overlay.signal.aosp", "com.tecremix.overlay.signal.kai", "com.tecremix.overlay.signal.victor", "com.tecremix.overlay.signal.ios")
+    var signalStyleIdx by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_signal_icon_style", 0)) }
+
+    val transItems = listOf("Выкл (стандарт)", "Лёгкая (15%)", "Средняя (30%)", "Стекло / Glass (50%)", "Максимальная (75%)")
+    var menuTransIdx by remember { mutableIntStateOf(PrefsHelper.getSystemInt(context, "alpha_menu_transparency", 0)) }
+    var dialogBlur by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_dialog_blur", 1) == 1) }
+    var transparentSettings by remember { mutableStateOf(PrefsHelper.getSystemInt(context, "alpha_transparent_settings", 0) == 1) }
+
+    Scaffold(topBar = { TopAppBar(title = "Стекло и иконки", scrollBehavior = scrollBehavior, navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.padding(start = 12.dp)) { Text("←") } }) }) { paddingValues ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding()).nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+                // Визуальное превью в стиле NeoGlass
+                Box(modifier = Modifier.fillMaxWidth().height(150.dp).padding(horizontal = 12.dp).clip(RoundedCornerShape(24.dp)).background(Brush.linearGradient(listOf(Color(0xFF9C4D6F), Color(0xFF28587B), Color(0xFF1E88E5)))).padding(16.dp)) {
+                    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Box(modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.22f)).border(1.dp, Color.White.copy(alpha = 0.4f), RoundedCornerShape(16.dp)))
+                            Box(modifier = Modifier.width(120.dp).height(44.dp).clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = 0.22f)).border(1.dp, Color.White.copy(alpha = 0.4f), RoundedCornerShape(22.dp)))
+                        }
+                        Row(modifier = Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(18.dp)).background(Color.White.copy(alpha = 0.25f)).border(1.dp, Color.White.copy(alpha = 0.45f), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            repeat(4) { Box(modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).background(Color.White.copy(alpha = 0.85f))) }
+                        }
+                    }
+                }
+
+                SmallTitle(text = "NeoGlass (Жидкое стекло HyperOS 4)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperSwitch(title = "Стекло в лаунчере", summary = "Папки, док, виджеты и недавние получают стекло HyperOS 4", checked = neoLauncher, onCheckedChange = {
+                        neoLauncher = it
+                        PrefsHelper.putSystemInt(context, "neoglass_launcher_enabled", if (it) 1 else 0)
+                    })
+                    SuperDropdown(title = "Сила размытия стекла", items = blurLevels, selectedIndex = blurIdx, onSelectedIndexChange = {
+                        blurIdx = it
+                        PrefsHelper.putSystemInt(context, "neoglass_launcher_blur", blurValues[it])
+                    })
+                    SuperDropdown(title = "Прозрачность всплывающих меню", items = transItems, selectedIndex = menuTransIdx, onSelectedIndexChange = {
+                        menuTransIdx = it
+                        PrefsHelper.putSystemInt(context, "alpha_menu_transparency", it)
+                    })
+                    SuperSwitch(title = "Живой блюр под диалогами", summary = "Эффект матового стекла за системными окнами", checked = dialogBlur, onCheckedChange = {
+                        dialogBlur = it
+                        PrefsHelper.putSystemInt(context, "alpha_dialog_blur", if (it) 1 else 0)
+                    })
+                    SuperSwitch(title = "Полупрозрачный фон Настроек (RRO)", summary = "Эффект матового стекла в меню Settings", checked = transparentSettings, onCheckedChange = {
+                        transparentSettings = it
+                        PrefsHelper.putSystemInt(context, "alpha_transparent_settings", if (it) 1 else 0)
+                        val cmd = if (it) "cmd overlay enable --user 0 com.tecremix.overlay.settings.glass" else "cmd overlay disable com.tecremix.overlay.settings.glass"
+                        PrefsHelper.runShell(cmd, context)
+                    })
+                }
+
+                SmallTitle(text = "Иконки статус-бара AOSP / iOS (RRO)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperDropdown(title = "Стиль иконки Wi-Fi", items = wifiStyles, selectedIndex = wifiStyleIdx, onSelectedIndexChange = { idx ->
+                        wifiStyleIdx = idx
+                        PrefsHelper.putSystemInt(context, "alpha_wifi_icon_style", idx)
+                        PrefsHelper.switchOverlayGroup(wifiOverlays.filter { it.isNotEmpty() }, wifiOverlays[idx])
+                    })
+                    SuperDropdown(title = "Стиль иконки сети (5G/LTE)", items = signalStyles, selectedIndex = signalStyleIdx, onSelectedIndexChange = { idx ->
+                        signalStyleIdx = idx
+                        PrefsHelper.putSystemInt(context, "alpha_signal_icon_style", idx)
+                        PrefsHelper.switchOverlayGroup(signalOverlays.filter { it.isNotEmpty() }, signalOverlays[idx])
+                    })
+                }
+
+                SmallTitle(text = "Иконки приложений (Icon Packs)")
+                Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    SuperArrow(title = "Системные иконки по умолчанию", summary = if (activePack.isEmpty()) "Активно" else "Сбросить сторонний пак", onClick = {
+                        activePack = ""
+                        PrefsHelper.putSystemString(context, "alpha_icon_pack", "")
+                        PrefsHelper.putSystemString(context, "kx_icon_pack", "")
+                        PrefsHelper.runShell("killall com.miui.home", context)
+                    })
+                    iconPacks.forEach { pack ->
+                        val isSelected = activePack == pack.packageName
+                        val bmp = remember(pack.packageName) { pack.icon.toBitmap(72, 72).asImageBitmap() }
+                        SuperArrow(
+                            title = pack.label,
+                            summary = if (isSelected) "● Применено" else pack.packageName,
+                            leftAction = { Image(bitmap = bmp, contentDescription = null, modifier = Modifier.size(32.dp).padding(end = 8.dp)) },
+                            onClick = {
+                                activePack = pack.packageName
+                                PrefsHelper.putSystemString(context, "alpha_icon_pack", pack.packageName)
+                                PrefsHelper.putSystemString(context, "kx_icon_pack", pack.packageName)
+                                PrefsHelper.runShell("killall com.miui.home", context)
+                            }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+            }
+        }
+    }
+}
+
+==> app/src/main/java/com/custom/hypermods/xposed/HookEntry.kt <==
+package com.custom.hypermods.xposed
+
+import android.animation.ValueAnimator
+import android.app.*
+import android.content.*
+import android.content.res.Configuration
+import android.graphics.*
+import android.graphics.drawable.GradientDrawable
+import android.os.*
+import android.provider.Settings
+import android.view.*
+import android.view.animation.OvershootInterpolator
+import android.widget.*
+import de.robv.android.xposed.*
+import de.robv.android.xposed.callbacks.XC_LoadPackage
+import java.text.SimpleDateFormat
+import java.util.*
+
+class HookEntry : IXposedHookLoadPackage {
+    private fun sysInt(c: Context?, k: String, d: Int): Int =
+        if (c == null) d else try { Settings.System.getInt(c.contentResolver, k, d) } catch (_: Throwable) { d }
+
+    override fun handleLoadPackage(lpp: XC_LoadPackage.LoadPackageParam) {
+        if (lpp.packageName == "com.custom.hypermods") {
+            try {
+                XposedHelpers.findAndHookMethod("com.custom.hypermods.PrefsHelper", lpp.classLoader, "isXposedActive", XC_MethodReplacement.returnConstant(true))
+            } catch (_: Throwable) {}
+            return
+        }
+        hookWindows(lpp)
+        if (lpp.packageName == "android") hookSystemServer(lpp)
+        if (lpp.packageName == "com.android.systemui") hookSystemUI(lpp)
+        if (lpp.packageName == "com.miui.home") hookMiuiHome(lpp)
+    }
+
+    private fun makeGlassBg(c: Context, alpha: Int, radius: Float, material: Int): GradientDrawable {
+        val dark = (c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val base = when (material) {
+            1 -> Color.argb(alpha, 18, 22, 32)      // Мягкое стекло тёмное
+            2 -> Color.argb(alpha, 245, 248, 255)   // Лёд светлое
+            3 -> Color.argb(alpha, 30, 55, 95)      // Сапфир HOS 4
+            else -> if (dark) Color.argb(alpha, 22, 24, 30) else Color.argb(alpha, 250, 252, 255)
+        }
+        return GradientDrawable().apply {
+            setColor(base)
+            cornerRadius = radius
+            setStroke(2, Color.argb(85, 255, 255, 255))
+        }
+    }
+
+    private fun hookWindows(lpp: XC_LoadPackage.LoadPackageParam) {
+        try {
+            XposedHelpers.findAndHookMethod(Window::class.java, "setFlags", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, object : XC_MethodHook() {
+                override fun beforeHookedMethod(p: MethodHookParam) {
+                    val w = p.thisObject as? Window ?: return
+                    val flags = p.args[0] as Int; val mask = p.args[1] as Int
+                    if ((mask and WindowManager.LayoutParams.FLAG_SECURE) != 0 && sysInt(w.context, "alpha_disable_secure_flag", 0) == 1) {
+                        p.args[0] = flags and WindowManager.LayoutParams.FLAG_SECURE.inv()
+                    }
+                }
+            })
+        } catch (_: Throwable) {}
+
+        try {
+            XposedHelpers.findAndHookMethod(Dialog::class.java, "onStart", object : XC_MethodHook() {
+                override fun afterHookedMethod(p: MethodHookParam) {
+                    val d = p.thisObject as? Dialog ?: return
+                    val w = d.window ?: return; val c = d.context ?: return
+                    val tr = sysInt(c, "alpha_menu_transparency", 0)
+                    val bl = sysInt(c, "alpha_dialog_blur", 1) == 1
+                    val mat = sysInt(c, "neoglass_material", 0)
+                    if (tr > 0 || bl) {
+                        val a = when (tr) { 1 -> 220; 2 -> 185; 3 -> 140; 4 -> 95; else -> 230 }
+                        w.setBackgroundDrawable(makeGlassBg(c, a, 52f, mat))
+                        if (bl && Build.VERSION.SDK_INT >= 31) {
+                            w.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                            w.attributes.blurBehindRadius = 45; w.setBackgroundBlurRadius(65)
+                        }
+                    }
+                }
+            })
+        } catch (_: Throwable) {}
+    }
+
+    private fun hookSystemServer(lpp: XC_LoadPackage.LoadPackageParam) {
+        try {
+            val wms = XposedHelpers.findClassIfExists("com.android.server.wm.WindowManagerService", lpp.classLoader) ?: return
+            XposedBridge.hookAllMethods(wms, "isSecureLocked", object : XC_MethodHook() {
+                override fun beforeHookedMethod(p: MethodHookParam) {
+                    val c = XposedHelpers.getObjectField(p.thisObject, "mContext") as? Context
+                    if (sysInt(c, "alpha_disable_secure_flag", 0) == 1) p.result = false
+                }
+            })
+        } catch (_: Throwable) {}
+    }
+
+    private fun hookSystemUI(lpp: XC_LoadPackage.LoadPackageParam) {
+        // 1. Часы, секунды и дата
+        try {
+            val clk = XposedHelpers.findClassIfExists("com.android.systemui.statusbar.policy.Clock", lpp.classLoader)
+            if (clk != null) XposedBridge.hookAllMethods(clk, "getSmallTime", object : XC_MethodHook() {
+                override fun afterHookedMethod(p: MethodHookParam) {
+                    val v = p.thisObject as? TextView ?: return; val c = v.context ?: return
+                    if (sysInt(c, "alpha_clock_position", 0) == 3) { v.visibility = View.GONE; return }
+                    v.visibility = View.VISIBLE
+                    var t = p.result?.toString() ?: return
+                    val sec = try { Settings.Secure.getInt(c.contentResolver, "clock_seconds", 0) == 1 } catch (_: Throwable) { false }
+                    if (sec && t.count { it == ':' } == 1) t = "$t:${SimpleDateFormat("ss", Locale.getDefault()).format(Date())}"
+                    val ds = sysInt(c, "alpha_clock_date_style", 0)
+                    if (ds > 0) {
+                        val pat = when (ds) { 1 -> "dd.MM"; 2 -> "EEE, d MMM"; else -> "d MMM yyyy" }
+                        val dStr = SimpleDateFormat(pat, Locale.getDefault()).format(Date())
+                        t = if (sysInt(c, "alpha_clock_date_position", 0) == 0) "$dStr  $t" else "$t  $dStr"
+                    }
+                    p.result = t
+                }
+            })
+        } catch (_: Throwable) {}
+
+        // 2. Super Island HOS 4 + Battery Bar + Двойной тап для сна на статус-баре
+        try {
+            val sb = XposedHelpers.findClassIfExists("com.android.systemui.statusbar.phone.PhoneStatusBarView", lpp.classLoader)
+            if (sb != null) XposedBridge.hookAllMethods(sb, "onFinishInflate", object : XC_MethodHook() {
+                override fun afterHookedMethod(p: MethodHookParam) {
+                    val v = p.thisObject as? ViewGroup ?: return; val c = v.context ?: return
+                    val gd = GestureDetector(c, object : GestureDetector.SimpleOnGestureListener() {
+                        override fun onDoubleTap(e: MotionEvent): Boolean {
+                            if (sysInt(c, "double_tap_sleep_gesture", 0) == 1) {
+                                try { XposedHelpers.callMethod(c.getSystemService(Context.POWER_SERVICE), "goToSleep", SystemClock.uptimeMillis()) } catch (_: Throwable) {}
+                                return true
+                            }
+                            return false
+                        }
+                    })
+                    v.setOnTouchListener { _, ev -> gd.onTouchEvent(ev); false }
+                    attachSuperIslandAndBatteryBar(v, c)
+                }
+            })
+        } catch (_: Throwable) {}
+    }
+
+    private fun attachSuperIslandAndBatteryBar(root: ViewGroup, c: Context) {
+        if (root.findViewWithTag<View>("tecremix_island") != null) return
+        val container = FrameLayout(c).apply { tag = "tecremix_island" }
+
+        // Battery Bar (градиентная полоса заряда сверху/снизу статус-бара)
+        val barMode = sysInt(c, "alpha_battery_bar", 0)
+        if (barMode > 0) {
+            val bm = c.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+            val pct = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(1, 100) ?: 100
+            val bar = View(c).apply {
+                background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Color.parseColor("#00E5FF"), Color.parseColor("#7C4DFF"), Color.parseColor("#FF4081")))
+            }
+            val lp = FrameLayout.LayoutParams((c.resources.displayMetrics.widthPixels * (pct / 100f)).toInt(), 6).apply {
+                gravity = if (barMode == 1) Gravity.TOP else Gravity.BOTTOM
+            }
+            container.addView(bar, lp)
+        }
+
+        // Super Island HOS 4 (живая капсула вокруг фронтальной камеры)
+        if (sysInt(c, "hos4_super_island", 1) == 1) {
+            val pill = LinearLayout(c).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                setPadding(28, 6, 28, 6)
+                background = GradientDrawable().apply {
+                    setColor(Color.argb(235, 10, 10, 14))
+                    cornerRadius = 40f
+                    setStroke(2, Color.argb(90, 120, 180, 255))
+                }
+                visibility = View.GONE
+            }
+            val label = TextView(c).apply {
+                setTextColor(Color.WHITE)
+                textSize = 11f
+                typeface = Typeface.DEFAULT_BOLD
+            }
+            pill.addView(label)
+            val pillLp = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+                topMargin = 10
+            }
+            container.addView(pill, pillLp)
+
+            val hideRunnable = Runnable {
+                pill.animate().scaleX(0.6f).scaleY(0.6f).alpha(0f).setDuration(250).withEndAction { pill.visibility = View.GONE }.start()
+            }
+            fun showIsland(msg: String) {
+                pill.removeCallbacks(hideRunnable)
+                label.text = msg
+                if (pill.visibility != View.VISIBLE) {
+                    pill.scaleX = 0.6f; pill.scaleY = 0.6f; pill.alpha = 0f; pill.visibility = View.VISIBLE
+                    pill.animate().scaleX(1f).scaleY(1f).alpha(1f).setInterpolator(OvershootInterpolator(1.2f)).setDuration(320).start()
+                }
+                pill.postDelayed(hideRunnable, 3800)
+            }
+
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_POWER_CONNECTED)
+                addAction("android.media.RINGER_MODE_CHANGED")
+                addAction("com.tecremix.ISLAND_TEST")
+            }
+            try {
+                if (Build.VERSION.SDK_INT >= 33) c.registerReceiver(object : BroadcastReceiver() {
+                    override fun onReceive(ctx: Context?, intent: Intent?) {
+                        when (intent?.action) {
+                            Intent.ACTION_POWER_CONNECTED -> {
+                                val bm = c.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+                                val pct = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: 0
+                                showIsland("⚡ Зарядка • $pct%")
+                            }
+                            "android.media.RINGER_MODE_CHANGED" -> showIsland("🔔 Режим звука изменён")
+                            "com.tecremix.ISLAND_TEST" -> showIsland("✦ TecRemix Super Island HOS 4")
+                        }
+                    }
+                }, filter, Context.RECEIVER_EXPORTED)
+            } catch (_: Throwable) {}
+        }
+        root.addView(container, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+
+    private fun hookMiuiHome(lpp: XC_LoadPackage.LoadPackageParam) {
+        try {
+            XposedHelpers.findAndHookMethod(Activity::class.java, "onResume", object : XC_MethodHook() {
+                override fun afterHookedMethod(p: MethodHookParam) {
+                    val a = p.thisObject as? Activity ?: return
+                    if (sysInt(a, "neoglass_launcher_enabled", 0) == 1 && Build.VERSION.SDK_INT >= 31) {
+                        a.window?.setBackgroundBlurRadius(sysInt(a, "neoglass_launcher_blur", 36))
+                    }
+                }
+            })
+        } catch (_: Throwable) {}
+    }
+}
+
+==> app/src/main/java/de/robv/android/xposed/callbacks/XC_LoadPackage.kt <==
+package de.robv.android.xposed.callbacks
+
+import android.content.pm.ApplicationInfo
+
+abstract class XC_LoadPackage {
+    class LoadPackageParam {
+        @JvmField var packageName: String = ""
+        @JvmField var processName: String = ""
+        @JvmField var classLoader: ClassLoader? = null
+        @JvmField var appInfo: ApplicationInfo? = null
+        @JvmField var isFirstApplication: Boolean = false
+    }
+}
+
+==> app/src/main/java/de/robv/android/xposed/XposedStubs.kt <==
+package de.robv.android.xposed
+
+import de.robv.android.xposed.callbacks.XC_LoadPackage
+import java.lang.reflect.Member
+
+interface IXposedHookLoadPackage {
+    fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam)
+}
+
+open class XC_MethodHook {
+    class MethodHookParam {
+        @JvmField var method: Member? = null
+        @JvmField var thisObject: Any? = null
+        @JvmField var args: Array<Any?> = emptyArray()
+        var result: Any? = null
+        var throwable: Throwable? = null
+    }
+    open fun beforeHookedMethod(param: MethodHookParam) {}
+    open fun afterHookedMethod(param: MethodHookParam) {}
+}
+
+abstract class XC_MethodReplacement : XC_MethodHook() {
+    abstract fun replaceHookedMethod(param: MethodHookParam): Any?
+    companion object {
+        @JvmStatic fun returnConstant(result: Any?): XC_MethodReplacement = object : XC_MethodReplacement() {
+            override fun replaceHookedMethod(param: MethodHookParam): Any? = result
+        }
+    }
+}
+
+object XposedHelpers {
+    @JvmStatic fun findClassIfExists(className: String, classLoader: ClassLoader?): Class<*>? = null
+    @JvmStatic fun findAndHookMethod(clazz: Class<*>, methodName: String, vararg parameterTypesAndCallback: Any): Any? = null
+    @JvmStatic fun findAndHookMethod(className: String, classLoader: ClassLoader?, methodName: String, vararg parameterTypesAndCallback: Any): Any? = null
+    @JvmStatic fun getObjectField(obj: Any?, fieldName: String): Any? = null
+    @JvmStatic fun callMethod(obj: Any?, methodName: String, vararg args: Any?): Any? = null
+}
+
+object XposedBridge {
+    @JvmStatic fun hookAllMethods(hookClass: Class<*>, methodName: String, callback: XC_MethodHook): Set<Any> = emptySet()
+}

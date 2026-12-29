@@ -1,0 +1,16 @@
+=== DISABLED? ===
+ENABLED
+=== CRASH / TOMBSTONE ===
+total 8416
+-rw-rw-r-- 1 tombstoned system 449682 2026-12-29 14:00 tombstone_14
+-rw-rw-r-- 1 tombstoned system 236010 2026-12-29 14:00 tombstone_14.pb
+-rw-rw-r-- 1 tombstoned system 449709 2026-12-29 14:00 tombstone_13
+-rw-rw-r-- 1 tombstoned system 236040 2026-12-29 14:00 tombstone_13.pb
+/data/system/dropbox/system_app_native_crash@1798542001070.txt:Process: com.android.settings:remote
+/data/system/dropbox/system_app_native_crash@1798542002311.txt:Process: com.android.settings
+/data/system/dropbox/system_app_native_crash@1798542018948.txt:Process: com.android.settings
+/data/system/dropbox/system_app_native_crash@1798542028851.txt:Process: com.android.settings
+/data/system/dropbox/system_app_native_crash@1798542039248.txt:Process: com.android.settings
+/data/system/dropbox/system_app_native_crash@1798542042349.txt:Process: com.android.settings:remote
+/data/system/dropbox/system_app_native_crash@1798542044425.txt:Process: com.android.settings:remote
+/data/system/dropbox/system_app_native_crash@1798542055283.txt:Process: com.android.settings

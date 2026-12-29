@@ -1,0 +1,63 @@
+app/src/main/java/com/custom/hypermods/screens/QuickSettingsScreen.kt:30:                SmallTitle(text = "Центр управления и шторка")
+app/src/main/java/com/custom/hypermods/screens/QuickSettingsScreen.kt:37:                SmallTitle(text = "Экран блокировки (хуки SystemUI / Services)")
+app/src/main/java/com/custom/hypermods/screens/QuickSettingsScreen.kt:43:                SmallTitle(text = "Применение")
+app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt:44:                SmallTitle(text = "Часы и дата в статус-баре")
+app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt:65:                SmallTitle(text = "Батарея, трафик и жесты")
+app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt:85:                SmallTitle(text = "Системные значки (Blacklist)")
+app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt:96:                SmallTitle(text = "Применение")
+app/src/main/java/com/custom/hypermods/screens/SystemScreen.kt:37:                SmallTitle(text = "Turbo OS: Экран и свобода")
+app/src/main/java/com/custom/hypermods/screens/SystemScreen.kt:57:                SmallTitle(text = "Кнопки, лаунчер и система")
+app/src/main/java/com/custom/hypermods/screens/SystemScreen.kt:64:                SmallTitle(text = "Скрытые инженерные меню")
+app/src/main/java/com/custom/hypermods/screens/ThemesIconsScreen.kt:68:                SmallTitle(text = "NeoGlass (Жидкое стекло HyperOS 4)")
+app/src/main/java/com/custom/hypermods/screens/ThemesIconsScreen.kt:94:                SmallTitle(text = "Иконки статус-бара AOSP / iOS (RRO)")
+app/src/main/java/com/custom/hypermods/screens/ThemesIconsScreen.kt:108:                SmallTitle(text = "Иконки приложений (Icon Packs)")
+--- DUMPS ---
+==> 11/mods_found.txt <==
+=== ХВОСТ MiuiHome ===
+net
+net/lucode
+okhttp3
+okhttp3/internal
+okhttp3/logging
+okio
+okio/internal
+org
+org/ahocorasick
+org/aspectj
+org/greenrobot
+org/reactivestreams2
+=== КЛАССЫ В МОДАХ MiuiHome ===
+com/aios/apptoolsdk/AnnotatedToolService$ItemsMeta.smali
+com/aios/apptoolsdk/AnnotatedToolService$ParamMeta.smali
+com/aios/apptoolsdk/AnnotatedToolService$ReflectiveAppTool.smali
+com/aios/apptoolsdk/AnnotatedToolService.smali
+com/aios/apptoolsdk/AppParam.smali
+com/aios/apptoolsdk/AppResult.smali
+com/aios/apptoolsdk/AppTool.smali
+com/aios/apptoolsdk/AppToolProviderService$1.smali
+com/aios/apptoolsdk/AppToolProviderService.smali
+com/aios/apptoolsdk/ToolArgs.smali
+com/aios/apptoolsdk/aidl/AsrAudioConfig$1.smali
+com/aios/apptoolsdk/aidl/AsrAudioConfig.smali
+com/aios/apptoolsdk/aidl/Attachment$1.smali
+com/aios/apptoolsdk/aidl/Attachment.smali
+com/aios/apptoolsdk/aidl/IAppToolProvider$Stub.smali
+com/aios/apptoolsdk/aidl/IAppToolProvider.smali
+com/example/uninstall/UninstallComponent.smali
+com/github/promeg/pinyinhelper/Engine$EmitComparator.smali
+com/github/promeg/pinyinhelper/Engine.smali
+com/github/promeg/pinyinhelper/ForwardLongestSelector.smali
+com/github/promeg/pinyinhelper/Pinyin$1.smali
+
+==> 11/kx_decoded.txt <==
+FILE: /classes3/com/mods/center/SergSettingsHelper.smali
+  [xor 0x75a] ej`vkm`*ett*EttChkfehwvy~z
+FILE: /classes3/com/kx/home/Kx$2.smali
+FILE: /classes3/com/kx/home/Kx.smali
+  [xor 0x75a] ATCWTREnW^]UTCnVCXULL9
+FILE: /classes3/com/miui/home/folder/KxFolderGrid.smali
+  [xor 0x75a] pcD}tw~ih
+FILE: /classes3/com/miui/home/launcher/KxCell.smali
+FILE: /classes3/com/miui/home/launcher/KxPageDots.smali
+  [xor 0x75a] H[|GLWP|AD
+FILE: /classes3/com/kx/home/CachedSettings.smali

@@ -1,0 +1,19 @@
+=== PM INSTALL TEST ===
+Success
+Failure [INSTALL_PARSE_FAILED_MANIFEST_MALFORMED: Failed parse during installPackageLI: /data/app/vmdl1906453058.tmp/base.apk (at Binary XML file line #4): <overlay> does not specify a target package]
+=== LOGCAT PM ===
+12-29 18:57:44.769  7821  8209 W System.err: 	at android.app.ApplicationPackageManager.getPackageInfo(Unknown Source:5)
+12-29 18:57:49.328 12905 13019 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-29 18:57:53.132 13099 13296 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-29 18:57:53.487 13099 13222 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+12-29 18:58:15.743 13473 13526 W System.err: android.content.pm.PackageManager$NameNotFoundException: com.milink.service
+12-29 18:58:15.744 13473 13526 W System.err: 	at android.app.ApplicationPackageManager.getApplicationInfoAsUser(Unknown Source:22)
+12-29 18:58:15.744 13473 13526 W System.err: 	at android.app.ApplicationPackageManager.getApplicationInfo(Unknown Source:4)
+12-29 18:58:15.744 13473 13526 W System.err: 	at android.app.ApplicationPackageManager.getApplicationInfo(Unknown Source:5)
+12-29 18:59:07.546 14127 14127 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-29 18:59:51.411  2601  2991 E HyperOSCustFeatureResolve: 	at com.android.server.pm.PackageManagerServiceImpl.isSuperResolutionSupported(Unknown Source:1)
+12-29 18:59:51.411  2601  2991 E HyperOSCustFeatureResolve: 	at com.android.server.pm.PackageManagerServiceImpl.bindSuperResolutionService(Unknown Source:0)
+12-29 18:59:51.800  2601  2936 I PackageManager: Update system package com.custom.hypermods code path from /system_ext/priv-app/Tecremix to /data/app/vmdl1281796714.tmp; Retain data and using new
+12-29 18:59:54.353  2601  2991 D InstallDependencyHelper: No missing dependency for com.tecremix.overlay.wifi.ios
+12-29 18:59:54.636  2601  2936 W PackageManager: Failed parse during installPackageLI: /data/app/vmdl1906453058.tmp/base.apk (at Binary XML file line #4): <overlay> does not specify a target package
+12-29 18:59:54.721  2601  2936 I InstallationTiming: com.tecremix.overlay.wifi.ios|null|629|5|23|1|0|0|0

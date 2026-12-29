@@ -1,0 +1,27 @@
+=== UID & PROCESS ===
+system       10330  1280 3 17:55:55 ?     00:00:07 com.custom.hypermods
+root         16372 16331 5 18:01:06 136:0 00:00:00 sh -c ?echo "=== UID & PROCESS ==="?ps -ef | grep hypermods?echo "=== OVERLAYS ==="?cmd overlay list | grep -i tecremix || echo "Overlays not registered"?echo "=== LOGCAT ==="?logcat -d -s AndroidRuntime:E OverlayManager:E | tail -n 20
+root         16374 16372 1 18:01:07 136:0 00:00:00 grep hypermods
+=== OVERLAYS ===
+Overlays not registered
+=== LOGCAT ===
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.BatteryCollector.<init>(BatteryCollector.java:114)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.createCollector(CollectorFactory.java:38)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.lambda$createAllEnabledCollectors$0(CollectorFactory.java:77)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory$$ExternalSyntheticLambda1.apply(D8$$SyntheticClass:0)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.lambda$createAllEnabledCollectors$1(CollectorFactory.java:76)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:209)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1725)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:513)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:503)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:236)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:705)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.collector.CollectorFactory.createAllEnabledCollectors(CollectorFactory.java:78)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.PIApplication.initializeComponents(PIApplication.java:72)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at com.miui.powerinsight.PIApplication.onCreate(PIApplication.java:37)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at android.app.Instrumentation.callApplicationOnCreate(Unknown Source:4)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(Unknown Source:1246)
+12-29 17:55:50.629  9178  9178 E AndroidRuntime: 	... 9 more

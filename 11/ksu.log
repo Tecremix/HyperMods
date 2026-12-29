@@ -1,0 +1,54 @@
+=== KSU MODULE ===
+total 15
+drwxr-xr-x 5 root root 3452 2026-12-29 20:18 .
+drwxrwxrwx 7 root root 3452 1970-01-18 19:36 ..
+-rw-r--r-- 1 root root  240 2026-12-29 13:50 module.prop
+drwxr-xr-x 4 root root 3452 2026-12-29 20:10 product
+drwxr-xr-x 4 root root 3452 2026-12-29 20:18 system
+drwxr-xr-x 4 root root 3452 2026-12-29 18:02 system_ext
+/data/adb/modules/tecremix_customizer
+/data/adb/modules/tecremix_customizer/system
+/data/adb/modules/tecremix_customizer/system/system_ext
+/data/adb/modules/tecremix_customizer/system/system_ext/priv-app
+/data/adb/modules/tecremix_customizer/system/system_ext/priv-app/MiuiSystemUI
+/data/adb/modules/tecremix_customizer/system/product
+/data/adb/modules/tecremix_customizer/system/product/priv-app
+/data/adb/modules/tecremix_customizer/system/product/priv-app/MiuiHome
+/data/adb/modules/tecremix_customizer/system/product/overlay
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.settings.glass.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.signal.aosp.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.signal.ios.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.signal.kai.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.signal.victor.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.wifi.aosp.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.wifi.ios.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.wifi.kai.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.wifi.sam.apk
+/data/adb/modules/tecremix_customizer/system/product/overlay/com.tecremix.overlay.wifi.victor.apk
+/data/adb/modules/tecremix_customizer/module.prop
+/data/adb/modules/tecremix_customizer/system_ext
+/data/adb/modules/tecremix_customizer/system_ext/priv-app
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Tecremix
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Tecremix/Tecremix.apk
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/oat
+/data/adb/modules/tecremix_customizer/system_ext/priv-app/Settings/Settings.apk
+/data/adb/modules/tecremix_customizer/system_ext/etc
+/data/adb/modules/tecremix_customizer/system_ext/etc/permissions
+/data/adb/modules/tecremix_customizer/system_ext/etc/permissions/privapp-permissions-tecremix.xml
+/data/adb/modules/tecremix_customizer/system_ext/etc/selinux
+/data/adb/modules/tecremix_customizer/system_ext/etc/selinux/system_ext_mac_permissions.xml
+/data/adb/modules/tecremix_customizer/product
+/data/adb/modules/tecremix_customizer/product/overlay
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.settings.glass.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.signal.aosp.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.signal.ios.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.signal.kai.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.signal.victor.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.wifi.aosp.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.wifi.ios.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.wifi.kai.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.wifi.sam.apk
+/data/adb/modules/tecremix_customizer/product/overlay/com.tecremix.overlay.wifi.victor.apk
+/data/adb/modules/tecremix_customizer/product/priv-app
+=== KSUD LOG ===

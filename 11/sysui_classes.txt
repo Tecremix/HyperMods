@@ -1,0 +1,40 @@
+  <uses-permission android:name="com.android.systemui.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+  <application android:theme="@style/Theme.SystemUI"
+               android:name="com.android.systemui.SystemUIApplication"
+    <meta-data android:name="com.google.android.backup.api_key"
+    <service android:name="com.android.systemui.SystemUIService"
+  <uses-permission android:name="com.xiaomi.mirror.permission.MIRROR_PIN_APP_CHANGED" />
+  <application android:theme="@style/BaseTheme"
+               android:name="com.miui.home.MainApplication"
+    <property android:name="android.view.PROPERTY_MIUI_SMOOTH_CORNER_ENABLED"
+    <uses-library android:name="com.miui.system"
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/BroadcastFrameClock$FrameAwaiter.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/BroadcastFrameClock$withFrameNanos$2$1.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/MonotonicFrameClock.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/BroadcastFrameClock.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/MonotonicFrameClock$Key.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/MonotonicFrameClockKt$withFrameMillis$2.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/MonotonicFrameClockKt.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/PausableMonotonicFrameClock$withFrameNanos$1.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/PausableMonotonicFrameClock.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/runtime/Recomposer$broadcastFrameClock$1.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/ui/platform/AndroidUiFrameClock.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/ui/platform/AndroidUiFrameClock$withFrameNanos$2$1.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/ui/platform/AndroidUiFrameClock$withFrameNanos$2$2.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/compose/ui/platform/AndroidUiFrameClock$withFrameNanos$2$callback$1.smali
+work/sys_src/MiuiSystemUI/smali/classes/androidx/slice/SystemClock.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/complication/dagger/DreamClockTimeComplicationComponent.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/complication/DreamClockTimeComplication$DreamClockTimeViewController.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/complication/DreamClockTimeComplication$DreamClockTimeViewHolder.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/complication/DreamClockTimeComplication$Registrant.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/complication/DreamClockTimeComplication.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarView$$ExternalSyntheticLambda0.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarView.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda0.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda10.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda11.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda12.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda13.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda1.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda2.smali
+work/sys_src/MiuiSystemUI/smali/classes/com/android/systemui/ambient/statusbar/ui/AmbientStatusBarViewController$$ExternalSyntheticLambda3.smali

@@ -1,0 +1,41 @@
+=== OVERLAYS ===
+=== NATIVE ENGINE LOGS ===
+12-29 19:09:44.448  2506  2757 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:44.469  2506  2911 D ScrollScenario: ScrollState: fling end on com.custom.hypermods
+12-29 19:09:44.697  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:44.707  2506  2610 D WindowManager: Final targets: [ChangeInfo{a9b0ed1 container=ActivityRecord{262357056 u0 com.custom.hypermods/.MainActivity t183 f}} flags=0x0}, ChangeInfo{92f2d36 container=ActivityRecord{217216571 u0 com.android.settings/.MainSettings t183} flags=0x0}]
+12-29 19:09:44.712  2506  2610 D WindowManager: Calling onTransitionReady info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{262357056 u0 com.custom.hypermods/.MainActivity t183}#167)/@0xaf7f0be sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) epz=Point(1080, 2340) d=0 bc=ff221e24 component=com.custom.hypermods/.MainActivity opt={t=FROM_STYLE mUserId=0} v=falseMiuiChangeImpl {miuiEmbedding:false, scale:1.0}},{m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{217216571 u0 com.android.settings/.MainSettings t183}#145)/@0x12a47a sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) epz=Point(1080, 2340) d=0 bc=ff221e24 component=com.android.settings/.MiuiSettings opt={t=FROM_STYLE mUserId=0} v=trueMiuiChangeImpl {miuiEmbedding:false, scale:1.0}}] mk=[false] noAni=[false] df=[false] rsa=[false] oa=[true] nc=[0] ho=[false] hla=[false] iSync=[-1]}, mToken=Token{ce7ab1e TransitionRecord{f55a255 id=13 type=CLOSE flags=0x0 c=[
+12-29 19:09:44.712  2506  2610 D WindowManager:    ChangeInfo{a9b0ed1 container=ActivityRecord{262357056 u0 com.custom.hypermods/.MainActivity t183 f}} flags=0x0}
+12-29 19:09:44.714  2506  2610 I SmartPower: Miui monitor launch : com.android.settings/.MainSettings  transitionTime:535  launchTime:522  launchFrom:com.custom.hypermods  launchType:5
+12-29 19:09:44.723  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:44.734  3692  3989 D DefaultTransitionImpl: clearFreeformHwuiCorner change = {m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{262357056 u0 com.custom.hypermods/.MainActivity t183}#167)/@0x77a1dc9 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) epz=Point(1080, 2340) d=0 bc=ff221e24 component=com.custom.hypermods/.MainActivity opt={t=FROM_STYLE mUserId=0} v=falseMiuiChangeImpl {miuiEmbedding:false, scale:1.0}}, windowMode: [start = 1, end = 1], taskId = 0
+12-29 19:09:44.816  2506  2609 D SchedBoost: com.custom.hypermods boosting, skip reset priority
+12-29 19:09:44.818  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:44.901 10050 10085 I ustom.hypermods: This is non sticky GC, maxfree is 8388608 minfree is 524288
+12-29 19:09:45.017  2506  2748 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.040  2506  2739 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.072  2506  2754 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.108  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.144  2506  2743 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.221  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.253  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.292  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.305  2506  2610 D BarFollowAnimation: pairAppearanceRegionAndWin win=Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} 8
+12-29 19:09:45.381 10050 10050 W ustom.hypermods: Binder 0xb40000700d753940 destroyed after setInheritRt before being parceled.
+12-29 19:09:45.385  2506  2610 I WindowManager: wms.hideSurface mWin:Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity} reason:(prepareSurfaceLocked) in Surface(name=com.custom.hypermods/com.custom.hypermods.MainActivity#253)/@0xa891e34
+12-29 19:09:46.424  2506  2739 I SmartPower: com.custom.hypermods/1000(10050): visible->invisible(20789ms) R(become invisible) adj=200.
+12-29 19:09:46.465  2506  2918 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.custom.hypermods.MainActivity, displayId = 0, state = 7, mIsVideocallResumed = false
+12-29 19:09:46.466  3453  3475 W DynamicDDSService: appName is not found in cache: com.custom.hypermods
+12-29 19:09:46.467  2506  2918 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.custom.hypermods.MainActivity, displayId = 0, state = 8, mIsVideocallResumed = false
+12-29 19:09:46.566  2506  2765 D CoreBackPreview: Window{31cecd5 u0 com.custom.hypermods/com.custom.hypermods.MainActivity}: Setting back callback null
+12-29 19:09:46.618  2506  2918 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.custom.hypermods.MainActivity, displayId = 0, state = 9, mIsVideocallResumed = false
+12-29 19:09:46.686  2506  2876 D Aurogon :  onForegroundActivitiesChanged packageName = com.custom.hypermods
+=== JAVA HOOKS ===
+app/src/main/java/com/custom/hypermods/MainActivity.kt
+app/src/main/java/com/custom/hypermods/PrefsHelper.kt
+app/src/main/java/com/custom/hypermods/screens/QuickSettingsScreen.kt
+app/src/main/java/com/custom/hypermods/screens/StatusBarScreen.kt
+app/src/main/java/com/custom/hypermods/screens/SystemScreen.kt
+app/src/main/java/com/custom/hypermods/screens/ThemesIconsScreen.kt
+app/src/main/java/com/custom/hypermods/xposed/HookEntry.kt
+app/src/main/java/com/custom/hypermods/xposed/NativeEngine.kt

@@ -1,0 +1,11 @@
+11/artifacts/HyperMods-unsigned-release:
+total 15291
+drwx------. 2 u0_a339 u0_a339     3452 Dec 29 18:39 .
+drwx------. 4 u0_a339 u0_a339     3452 Dec 29 18:39 ..
+-rw-------. 1 u0_a339 u0_a339 15631113 Dec 29 18:39 app-release-unsigned.apk
+
+11/artifacts/Tecremix-RRO-Overlays:
+total 71
+drwx------. 2 u0_a339 u0_a339  3452 Dec 29 18:37 .
+drwx------. 4 u0_a339 u0_a339  3452 Dec 29 18:39 ..
+-rw-------. 1 u0_a339 u0_a339 62653 Dec 29 18:37 tecremix-rro-overlays-signed.zip

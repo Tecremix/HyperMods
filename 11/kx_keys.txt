@@ -1,0 +1,11 @@
+=== СТРУКТУРА MiuiSystemUI ===
+total 198
+drwx------. 5 u0_a339 u0_a339   3452 Dec 29 14:55 .
+drwx------. 6 u0_a339 u0_a339   3452 Dec 29 15:01 ..
+drwx------. 2 u0_a339 u0_a339   3452 Dec 29 14:55 .cache
+-rw-------. 1 u0_a339 u0_a339  73302 Dec 29 14:54 AndroidManifest.xml
+-rw-------. 1 u0_a339 u0_a339    110 Dec 29 14:54 archive-info.json
+drwx------. 3 u0_a339 u0_a339   3452 Dec 29 14:54 resources
+drwx------. 5 u0_a339 u0_a339   3452 Dec 29 14:55 smali
+-rw-------. 1 u0_a339 u0_a339 108755 Dec 29 14:54 uncompressed-files.json
+=== КЛЮЧИ НАСТРОЕК В com/kx/home И com/mods/center ===

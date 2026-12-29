@@ -119,7 +119,7 @@ class HookEntry : IXposedHookLoadPackage {
 
         // 2. Super Island HOS 4 + Battery Bar + Двойной тап для сна на статус-баре
         try {
-            val sb = XposedHelpers.findClassIfExists("com.android.systemui.statusbar.phone.PhoneStatusBarView", lpp.classLoader)
+            val sb = XposedHelpers.findClassIfExists("com.android.systemui.statusbar.phone.MiuiPhoneStatusBarView", lpp.classLoader)
             if (sb != null) XposedBridge.hookAllMethods(sb, "onFinishInflate", object : XC_MethodHook() {
                 override fun afterHookedMethod(p: MethodHookParam) {
                     val v = p.thisObject as? ViewGroup ?: return; val c = v.context ?: return

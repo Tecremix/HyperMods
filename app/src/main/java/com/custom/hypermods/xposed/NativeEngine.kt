@@ -1,6 +1,7 @@
 package com.custom.hypermods.xposed
 
 import android.content.Context
+import android.util.Log
 import de.robv.android.xposed.callbacks.XC_LoadPackage
 import top.canyie.pine.PineConfig
 
@@ -14,6 +15,7 @@ object NativeEngine {
         try {
             PineConfig.debug = false
             PineConfig.debuggable = false
+            Log.i("TecRemixNative", "Initializing Pine engine in ${context.packageName}")
             val ctor = XC_LoadPackage.LoadPackageParam::class.java.declaredConstructors.firstOrNull()
             ctor?.isAccessible = true
             val args = arrayOfNulls<Any>(ctor?.parameterCount ?: 0)
@@ -24,8 +26,9 @@ object NativeEngine {
             param.appInfo = context.applicationInfo
             param.isFirstApplication = true
             HookEntry().handleLoadPackage(param)
+            Log.i("TecRemixNative", "Pine hooks active in ${context.packageName}")
         } catch (t: Throwable) {
-            t.printStackTrace()
+            Log.e("TecRemixNative", "NativeEngine failed in ${context.packageName}", t)
         }
     }
 }
